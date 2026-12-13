@@ -69,11 +69,11 @@ function ProfileSummary({
       </div>
       <div className="grid grid-cols-3 gap-2 text-center text-sm">
         <div className="rounded bg-muted/50 p-2">
-          <p className="text-xs text-muted-foreground">Deposits</p>
+          <p className="text-xs text-muted-foreground">Payments</p>
           <p className="font-semibold">{formatAmount(player.allTimeDeposits)}</p>
         </div>
         <div className="rounded bg-muted/50 p-2">
-          <p className="text-xs text-muted-foreground">Redeems</p>
+          <p className="text-xs text-muted-foreground">Payouts</p>
           <p className="font-semibold">{formatAmount(player.allTimeRedeems)}</p>
         </div>
         <div className="rounded bg-muted/50 p-2">
@@ -226,7 +226,7 @@ export function MergeClient() {
       <div>
         <h1 className="text-xl font-semibold">Merge Duplicates</h1>
         <p className="text-sm text-muted-foreground">
-          Move deposit &amp; redeem entries from one or more duplicate profiles into the main
+          Move payment &amp; payout entries from one or more duplicate profiles into the main
           profile. Cached totals are recalculated from the remaining entries on all sides. Tip:
           you can paste a profile URL or player ID into the search.
         </p>
@@ -305,7 +305,7 @@ export function MergeClient() {
         <Card>
           <CardHeader className="pb-3 flex-row items-center justify-between space-y-0">
             <CardTitle className="text-base">
-              Combined transactions{" "}
+              Combined records{" "}
               <span className="font-normal text-muted-foreground">
                 ({combined.length} entries, oldest first)
               </span>
@@ -341,7 +341,7 @@ export function MergeClient() {
                   {combined.length === 0 && (
                     <TableRow>
                       <TableCell colSpan={7} className="text-center text-sm text-muted-foreground py-8">
-                        No transactions to show.
+                        No records to show.
                       </TableCell>
                     </TableRow>
                   )}
@@ -365,7 +365,7 @@ export function MergeClient() {
                         </Badge>
                       </TableCell>
                       <TableCell>
-                        {t.type === "DEPOSIT" ? (t.isRedeposit ? "Redeposit" : "Deposit") : "Redeem"}
+                        {t.type === "DEPOSIT" ? (t.isRedeposit ? "Redeposit" : "Payment") : "Payout"}
                       </TableCell>
                       <TableCell>
                         <Badge variant={statusVariant(t.status)} className="text-[10px]">
@@ -389,10 +389,10 @@ export function MergeClient() {
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
               <p className="text-sm text-muted-foreground">
-                Selected to move: <span className="font-medium">{formatAmount(selectedDeposits)}</span> deposits,{" "}
+                Selected to move: <span className="font-medium">{formatAmount(selectedDeposits)}</span> payments,{" "}
                 <span className="font-medium">{formatAmount(selectedRedeems)}</span> redeems
                 {selectedRows.length > 0 &&
-                  " (only completed deposits / paid redeems count toward totals)"}
+                  " (only completed payments / paid payouts count toward totals)"}
               </p>
               <Button onClick={() => setConfirmOpen(true)} disabled={!canMerge}>
                 {isMerging ? (
@@ -421,8 +421,8 @@ export function MergeClient() {
                   <span className="font-medium">{main?.name}</span>
                 </span>
                 <span className="block">
-                  {formatAmount(selectedDeposits)} in deposits and {formatAmount(selectedRedeems)} in
-                  redeems will move to the main profile. All profiles&apos; totals are recalculated.
+                  {formatAmount(selectedDeposits)} in payments and {formatAmount(selectedRedeems)} in
+                  payouts will move to the main profile. All profiles&apos; totals are recalculated.
                   {selected.size === duplicateTxCount
                     ? " Every duplicate will be emptied and deactivated."
                     : " Unselected entries stay on their duplicate, which remains active."}

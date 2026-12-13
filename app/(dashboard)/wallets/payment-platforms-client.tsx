@@ -74,7 +74,7 @@ export function PaymentPlatformsClient({
           Payment Platforms
         </h1>
         <p className="text-sm" style={{ color: C.inkMuted }}>
-          Wallets used for deposits and redeems.
+          Wallets used for payments and payouts.
         </p>
       </div>
 

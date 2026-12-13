@@ -121,7 +121,7 @@ export function TransactionModalHeader({
         {headerActions}
         <button
           type="button"
-          aria-label="Close transaction modal"
+          aria-label="Close record modal"
           disabled={closeDisabled}
           onClick={onClose}
           className="inline-flex h-8 w-8 items-center justify-center rounded-lg border disabled:cursor-not-allowed disabled:opacity-50"
@@ -207,7 +207,7 @@ export function TransactionDetailShell({
       wide={hasActionPanel}
     >
       <TransactionModalHeader
-        title={isDeposit ? "Deposit Details" : "Redeem Details"}
+        title={isDeposit ? "Payment Details" : "Payout Details"}
         onClose={onClose}
         closeDisabled={closeDisabled}
         headerActions={headerActions}
@@ -262,8 +262,8 @@ export function TransactionDetailShell({
             )}
             {isDeposit && (
               <TransactionSnapshotField
-                label="Deposit Type"
-                value={detail.isRedeposit ? "ReDeposit" : "Deposit"}
+                label="Payment Type"
+                value={detail.isRedeposit ? "ReDeposit" : "Payment"}
               />
             )}
             <TransactionSnapshotField
@@ -299,7 +299,7 @@ export function TransactionDetailShell({
               }
             />
             <TransactionSnapshotField
-              label="Created By Agent Name"
+              label="Created By Executive Name"
               value={detail.createdBy?.username ?? "—"}
             />
             {!isDeposit && <TransactionSnapshotField label="Locked By" value={lockedBy} />}
@@ -466,24 +466,24 @@ function TimelinePanel({
 function eventLabel(type: string) {
   switch (type) {
     case "DEPOSIT_CREATED":
-      return "Deposit Created"
+      return "Payment Created"
     case "DEPOSIT_CANCELLED":
-      return "Deposit Cancelled"
+      return "Payment Cancelled"
     case "REDEEM_CREATED":
-      return "Redeem Created"
+      return "Payout Created"
     case "REDEEM_NOTE_ADDED":
-      return "Redeem Note Added"
+      return "Payout Note Added"
     case "REDEEM_AMOUNT_CHANGED":
-      return "Redeem Amount Changed"
+      return "Payout Amount Changed"
     case "REDEEM_APPROVED":
-      return "Redeem Approved"
+      return "Payout Approved"
     case "REDEEM_PAID":
-      return "Redeem Paid"
+      return "Payout Paid"
     case "REDEEM_DECLINED":
-      return "Redeem Declined"
+      return "Payout Declined"
     case "REDEEM_REVERSED_TO_PENDING":
     case "REDEEM_REVERSED_TO_APPROVED":
-      return "Redeem Reversed"
+      return "Payout Reversed"
     default:
       return type
         .toLowerCase()
@@ -501,7 +501,7 @@ function eventDisplayNote(event: TransactionDetailData["events"][number]) {
     const target =
       event.type === "REDEEM_REVERSED_TO_PENDING" ? "pending" : "approved"
     const reason = event.note.match(/Reason:\s*(.+)$/i)?.[1]?.trim()
-    return `Redeem reversed to "${target}" by "${event.actor.username}".${
+    return `Payout reversed to "${target}" by "${event.actor.username}".${
       reason ? ` Reason: ${reason}` : ""
     }`
   }
@@ -531,7 +531,7 @@ function mergeApprovalAmountChanges(events: TransactionDetailData["events"]) {
         newFinalAmount: newAmount,
         note:
           previousAmount !== null && newAmount !== null
-            ? `Redeem approved and amount adjusted from ${formatAmount(
+            ? `Payout approved and amount adjusted from ${formatAmount(
                 previousAmount,
               )} to ${formatAmount(newAmount)} by "${nextEvent.actor.username}".${
                 approvalNote ? ` Note: ${approvalNote}` : ""

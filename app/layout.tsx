@@ -42,8 +42,8 @@ const poppins = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Pantheon Cloud",
-    template: "%s · Pantheon Cloud",
+    default: "DualLogin",
+    template: "%s · DualLogin",
   },
   description: "Office Management System",
 }

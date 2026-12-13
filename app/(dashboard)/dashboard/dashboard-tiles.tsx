@@ -27,19 +27,19 @@ const baseRows: Tile[][] = [
   [
     {
       href: "/transactions",
-      title: "Transactions",
-      subtitle: "View all transactions",
+      title: "Record History",
+      subtitle: "View all records",
       icon: CreditCard,
     },
     {
       href: "/transactions/deposit/add",
-      title: "Add Deposit",
-      subtitle: "Record a new player deposit",
+      title: "Add Token",
+      subtitle: "Record a new player payment",
       icon: ArrowDownToLine,
     },
     {
       href: "/transactions/redeem/add",
-      title: "Add Redeem",
+      title: "Add Payout",
       subtitle: "Process a withdrawal request",
       icon: UserPlus,
     },
@@ -47,19 +47,19 @@ const baseRows: Tile[][] = [
   [
     {
       href: "/redeems/pending",
-      title: "Pending Redeems",
+      title: "Pending Payouts",
       subtitle: "Review pending withdrawals",
       icon: Clock,
     },
     {
       href: "/redeems/approved",
-      title: "Ready To Pay Redeems",
+      title: "Payouts Ready To Pay",
       subtitle: "Approved withdrawals ready to pay",
       icon: Settings,
     },
     {
       href: "/redeems/completed",
-      title: "Completed Redeems",
+      title: "Completed Payouts",
       subtitle: "View all withdrawal history",
       icon: ArrowUpFromLine,
     },
@@ -83,7 +83,7 @@ const MARKETING_TILE: Tile = {
 const WHITELIST_TILE: Tile = {
   href: "/whitelist",
   title: "Manage Whitelist",
-  subtitle: "Assign pages to agents",
+  subtitle: "Assign pages to executives",
   icon: Shield,
 }
 

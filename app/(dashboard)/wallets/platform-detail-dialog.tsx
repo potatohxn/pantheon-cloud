@@ -198,7 +198,7 @@ export function PlatformDetailDialog({
           >
             <p className="text-xs" style={{ color: C.ink }}>
               Delete <span className="font-semibold">{platform.name}</span>?
-              Transactions referencing this {noun.toLowerCase()} will block the
+              Records referencing this {noun.toLowerCase()} will block the
               delete — deactivate it instead in that case.
             </p>
           </div>

@@ -359,7 +359,7 @@ export function PlatformFormDialog(props: Props) {
                       Active
                     </p>
                     <p className="text-[11px]" style={{ color: C.inkSubtle }}>
-                      Inactive {noun.toLowerCase()}s are hidden from new transactions.
+                      Inactive {noun.toLowerCase()}s are hidden from new records.
                     </p>
                   </div>
                   <Switch

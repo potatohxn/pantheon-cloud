@@ -117,13 +117,13 @@ export const DEFAULT_ROLE_PERMISSIONS: RolePermissionMatrix = {
 }
 
 export const PERMISSION_LABELS: Record<PermissionKey, string> = {
-  "deposit.cancel": "Cancel deposits",
-  "redeem.adjust_amount": "Adjust redeem amount",
-  "redeem.approve": "Approve redeems",
-  "redeem.pay": "Mark redeems paid",
-  "redeem.decline": "Decline redeems",
-  "redeem.reverse": "Reverse redeems",
-  "redeem.force_unlock": "Force unlock redeems",
+  "deposit.cancel": "Cancel payments",
+  "redeem.adjust_amount": "Adjust payout amount",
+  "redeem.approve": "Approve payouts",
+  "redeem.pay": "Mark payouts paid",
+  "redeem.decline": "Decline payouts",
+  "redeem.reverse": "Reverse payouts",
+  "redeem.force_unlock": "Force unlock payouts",
   "staff.create": "Add staff",
   "staff.password.change": "Change staff password",
   "staff.pin.change": "Change staff PIN",

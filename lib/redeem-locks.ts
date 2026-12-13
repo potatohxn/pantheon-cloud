@@ -78,10 +78,10 @@ export async function acquireLock(
     select: { type: true, status: true },
   })
   if (!transaction || transaction.type !== "REDEEM") {
-    return { error: "Redeem not found." }
+    return { error: "Payout not found." }
   }
   if (transaction.status !== expectedStatus) {
-    return { error: `Only ${expectedStatus.toLowerCase()} redeems can be locked here.` }
+    return { error: `Only ${expectedStatus.toLowerCase()} payouts can be locked here.` }
   }
 
   try {
@@ -147,7 +147,7 @@ export async function breakLock(
 ): Promise<ActionResult> {
   const session = await requireSession()
   if (!(await roleHasPermission(session.user.role, "redeem.force_unlock"))) {
-    return { error: "You do not have permission to force unlock redeems." }
+    return { error: "You do not have permission to force unlock payouts." }
   }
   const t = table(lockType)
   // @ts-expect-error — same union issue

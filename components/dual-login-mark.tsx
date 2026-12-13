@@ -1,12 +1,12 @@
 "use client"
 
-type PantheonCloudMarkProps = {
+type DualLoginMarkProps = {
   className?: string
 }
 
-export function PantheonCloudMark({
+export function DualLoginMark({
   className = "",
-}: PantheonCloudMarkProps) {
+}: DualLoginMarkProps) {
   return (
     <svg
       aria-hidden="true"

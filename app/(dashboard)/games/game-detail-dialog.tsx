@@ -109,7 +109,7 @@ export function GameDetailDialog({
           >
             <p className="text-xs" style={{ color: C.ink }}>
               Delete <span className="font-semibold">{game.name}</span>?
-              Transactions referencing this game will block the delete.
+              Records referencing this game will block the delete.
             </p>
           </div>
         )}

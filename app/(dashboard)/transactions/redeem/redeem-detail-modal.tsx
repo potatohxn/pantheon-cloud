@@ -211,7 +211,7 @@ function RedeemDetailModalContent({
         toast.error(r.error)
         return
       }
-      toast.success("Redeem approved")
+      toast.success("Payout approved")
       router.refresh()
       onClose()
     })
@@ -225,7 +225,7 @@ function RedeemDetailModalContent({
         toast.error(r.error)
         return
       }
-      toast.success("Redeem declined")
+      toast.success("Payout declined")
       router.refresh()
       onClose()
     })
@@ -239,7 +239,7 @@ function RedeemDetailModalContent({
         toast.error(r.error)
         return
       }
-      toast.success("Redeem marked paid")
+      toast.success("Payout marked paid")
       router.refresh()
       onClose()
     })
@@ -256,7 +256,7 @@ function RedeemDetailModalContent({
         toast.error(r.error)
         return
       }
-      toast.success(`Redeem reversed to ${reverseTarget.toLowerCase()}`)
+      toast.success(`Payout reversed to ${reverseTarget.toLowerCase()}`)
       router.refresh()
       onClose()
     })
@@ -270,7 +270,7 @@ function RedeemDetailModalContent({
             <Loader2 className="h-5 w-5 animate-spin" style={{ color: C.inkMuted }} />
           ) : (
             <p className="text-sm" style={{ color: C.inkMuted }}>
-              Redeem not found.
+              Payout not found.
             </p>
           )}
         </div>
@@ -446,13 +446,13 @@ function ApproveActionRail({
       <DecisionReviewCard
         title={
           amountChanged
-            ? "Approve Redeem With Adjusted Amount"
-            : "Approve Redeem"
+            ? "Approve Payout With Adjusted Amount"
+            : "Approve Payout"
         }
         body={
           amountChanged
-            ? `Final amount will be ${formatAmount(finalAmount)}. Confirm to approve this redeem with the adjusted amount.`
-            : `Final amount will remain ${formatAmount(finalAmount)}. Confirm to approve this redeem.`
+            ? `Final amount will be ${formatAmount(finalAmount)}. Confirm to approve this payout with the adjusted amount.`
+            : `Final amount will remain ${formatAmount(finalAmount)}. Confirm to approve this payout.`
         }
         confirmLabel={disabled ? "Approving..." : "Confirm Approval"}
         onBack={() => onReviewOpenChange(false)}
@@ -463,7 +463,7 @@ function ApproveActionRail({
   }
 
   return (
-    <CompactActionRail title="Approve Redeem">
+    <CompactActionRail title="Approve Payout">
       <RailCard>
         <AmountTile label="Original amount" value={formatAmount(originalAmount)} />
       </RailCard>
@@ -537,7 +537,7 @@ function DeclineActionRail({
   disabled: boolean
 }) {
   return (
-    <CompactActionRail title="Decline Redeem">
+    <CompactActionRail title="Decline Payout">
       <RailCard>
         <NoteField
           label="Decline note"
@@ -606,7 +606,7 @@ function PayActionRail({
   )
 
   return (
-    <CompactActionRail title="Pay Redeem">
+    <CompactActionRail title="Pay Out">
       <RailCard>
         <div className="space-y-2">
           <Label className="text-xs" htmlFor="service">
@@ -686,7 +686,7 @@ function ReverseActionRail({
   disabled: boolean
 }) {
   return (
-    <CompactActionRail title="Reverse Redeem">
+    <CompactActionRail title="Reverse Payout">
       {status === "PAID" && (
         <RailCard>
           <div className="space-y-2">

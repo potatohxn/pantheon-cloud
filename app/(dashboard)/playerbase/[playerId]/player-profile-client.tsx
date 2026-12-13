@@ -171,24 +171,24 @@ export function PlayerProfileClient({
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <KpiCard
-          label="Deposits"
+          label="Payments"
           value={formatAmount(kpis.deposits)}
           valueColor={C.ink}
-          subtext="Completed deposits"
+          subtext="Completed payments"
           icon={<ArrowDownLeft className="h-4 w-4" />}
         />
         <KpiCard
-          label="Redeems"
+          label="Payouts"
           value={formatAmount(kpis.redeems)}
           valueColor={C.ink}
-          subtext="Paid redeems"
+          subtext="Paid payouts"
           icon={<ArrowUpRight className="h-4 w-4" />}
         />
         <KpiCard
           label="Net Profit"
           value={formatAmount(kpis.netProfit)}
           valueColor={kpis.netProfit >= 0 ? C.pos : C.neg}
-          subtext="Deposits - Redeems"
+          subtext="Payments - Payouts"
           icon={<TrendingUp className="h-4 w-4" />}
         />
       </div>
@@ -220,7 +220,7 @@ export function PlayerProfileClient({
           >
             <ThemedTab value="transactions">
               <Receipt className="mr-1.5 h-3.5 w-3.5" />
-              Transactions ({transactions.length})
+              Record History ({transactions.length})
             </ThemedTab>
             <ThemedTab value="credentials">
               <Gamepad2 className="mr-1.5 h-3.5 w-3.5" />
@@ -230,7 +230,7 @@ export function PlayerProfileClient({
 
           <TabsContent value="transactions">
             {transactions.length === 0 ? (
-              <EmptyBreakdown label="Transaction" />
+              <EmptyBreakdown label="Record" />
             ) : (
               <>
                 {gameFilter !== null && (
@@ -259,7 +259,7 @@ export function PlayerProfileClient({
                       className="rounded-lg border border-dashed py-12 text-center text-sm"
                       style={{ borderColor: C.border, color: C.inkSubtle }}
                     >
-                      No transactions for this game.
+                      No records for this game.
                     </div>
                   ) : (
                     <div className={`grid gap-3 ${TX_GRID}`}>

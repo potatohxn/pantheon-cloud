@@ -5,15 +5,15 @@ import type { OutreachOutcome } from "@prisma/client"
 // ./outreach.ts which re-exports these).
 
 export const OUTREACH_SEGMENTS = [
-  { key: "new_arrivals", label: "New Arrivals (1–3d)", hint: "First-time depositor — win the 2nd deposit" },
-  { key: "active", label: "Active (0–5d)", hint: "Depositing on a streak" },
+  { key: "new_arrivals", label: "New Arrivals (1–3d)", hint: "First-time payer — win the 2nd payment" },
+  { key: "active", label: "Active (0–5d)", hint: "Paying on a streak" },
   { key: "at_risk", label: "At-Risk (5–10d)", hint: "Slipping — nudge now" },
   { key: "cooling", label: "Cooling (10–20d)", hint: "Cooling off" },
   { key: "dormant", label: "Dormant (20–60d)", hint: "Going quiet — win-back" },
   { key: "inactive", label: "Inactive (60–80d)", hint: "Almost lost" },
   { key: "lost", label: "Lost (80d+)", hint: "Long inactive" },
-  { key: "leads", label: "Leads — never deposited", hint: "No real deposit yet (redeposit-only counts here)" },
-  { key: "high_rollers", label: "High rollers", hint: "Top depositors (use min deposit)" },
+  { key: "leads", label: "Leads — never paid", hint: "No real payment yet (redeposit-only counts here)" },
+  { key: "high_rollers", label: "High rollers", hint: "Top payers (use min payment)" },
   { key: "top_net", label: "Highest net revenue", hint: "Most profitable players" },
   { key: "all", label: "All players", hint: "Everyone on this page" },
 ] as const
@@ -35,7 +35,7 @@ export const OUTREACH_CONTACT_FILTER_KEYS = OUTREACH_CONTACT_FILTERS.map((f) => 
 
 export const OUTREACH_SORTS = [
   { key: "net_desc", label: "Highest net revenue" },
-  { key: "deposits_desc", label: "Most deposited" },
+  { key: "deposits_desc", label: "Highest payments" },
   { key: "stale_desc", label: "Longest inactive" },
   { key: "recent_desc", label: "Most recently active" },
 ] as const
@@ -52,7 +52,7 @@ export const OUTREACH_SORT_KEYS = OUTREACH_SORTS.map((s) => s.key)
 // only REACHED_OUT / UNREACHABLE are logged going forward.
 export const OUTCOME_LABELS: Record<OutreachOutcome, string> = {
   REACHED_OUT: "Contacted",
-  CONVERTED: "Deposited ✅",
+  CONVERTED: "Paid ✅",
   NOT_INTERESTED: "Not interested",
   UNREACHABLE: "Unreachable",
   DO_NOT_CONTACT: "Do not contact",

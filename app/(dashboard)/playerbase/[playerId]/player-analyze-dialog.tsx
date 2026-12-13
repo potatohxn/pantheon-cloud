@@ -146,7 +146,7 @@ function AnalyzeBody({ data }: { data: PlayerAnalytics }) {
           className="text-xs font-medium uppercase tracking-wide"
           style={{ color: C.inkSubtle }}
         >
-          Deposited since last redeem
+          Paid since last payout
         </p>
         <p
           className="text-4xl font-semibold tabular-nums leading-none"
@@ -157,14 +157,14 @@ function AnalyzeBody({ data }: { data: PlayerAnalytics }) {
         <p className="text-sm leading-relaxed" style={{ color: C.inkMuted }}>
           {lastRedeemDate ? (
             <>
-              Since the last paid redeem of{" "}
+              Since the last paid payout of{" "}
               <span className="tabular-nums" style={{ color: C.ink }}>
                 {formatAmount(data.lastPaidRedeemAmount)}
               </span>{" "}
               on {lastRedeemDate}.
             </>
           ) : (
-            "No paid redeem yet — this is the all-time fresh deposit total."
+            "No paid payout yet — this is the all-time fresh payment total."
           )}
         </p>
       </div>
@@ -207,13 +207,13 @@ function PeriodSection({
       <div className="space-y-2">
         <MetricBox
           icon={<ArrowDownLeft className="h-4 w-4" />}
-          label="Deposit"
+          label="Payment"
           value={deposit}
           valueColor={C.ink}
         />
         <MetricBox
           icon={<ArrowUpRight className="h-4 w-4" />}
-          label="Redeem"
+          label="Payout"
           value={redeem}
           valueColor={C.inkMuted}
         />

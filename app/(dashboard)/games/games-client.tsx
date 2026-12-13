@@ -42,7 +42,7 @@ export function GamesClient({
           Games
         </h1>
         <p className="text-sm" style={{ color: C.inkMuted }}>
-          Catalog of game titles referenced by transactions.
+          Catalog of game titles referenced by records.
         </p>
       </div>
 

@@ -265,14 +265,14 @@ export function PlatformProfileClient({
           icon={<Wallet className="h-4 w-4" />}
         />
         <KpiCard
-          label="Deposits"
+          label="Payments"
           value={formatAmount(kpis.deposits)}
           valueColor={C.ink}
           subtext={`${kpis.depositCount} completed`}
           icon={<ArrowDownLeft className="h-4 w-4" />}
         />
         <KpiCard
-          label="Redeems"
+          label="Payouts"
           value={formatAmount(kpis.redeems)}
           valueColor={C.ink}
           subtext={`${kpis.redeemCount} completed`}
@@ -308,7 +308,7 @@ export function PlatformProfileClient({
           >
             <ThemedTab value="transactions">
               <Receipt className="mr-1.5 h-3.5 w-3.5" />
-              Transactions ({transactions.length})
+              Record History ({transactions.length})
             </ThemedTab>
             <ThemedTab value="activity">
               <Banknote className="mr-1.5 h-3.5 w-3.5" />
@@ -318,7 +318,7 @@ export function PlatformProfileClient({
 
           <TabsContent value="transactions">
             {transactions.length === 0 ? (
-              <EmptyBreakdown label="Transaction" />
+              <EmptyBreakdown label="Record" />
             ) : (
               <div className="mt-4 max-h-[600px] overflow-y-auto">
                 <div className={`grid gap-3 ${TX_GRID}`}>

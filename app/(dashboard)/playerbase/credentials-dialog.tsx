@@ -193,7 +193,7 @@ function CredentialsDialogContent({
         <DialogHeader>
           <DialogTitle>Gaming credentials — {playerName}</DialogTitle>
           <DialogDescription>
-            One row per game. Username is what staff use to pay out redeems.
+            One row per game. Username is what staff use to send payouts.
           </DialogDescription>
         </DialogHeader>
 

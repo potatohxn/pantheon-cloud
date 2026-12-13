@@ -39,7 +39,7 @@ import {
 
 import { signOutAction } from "@/app/actions/auth"
 import { DASHBOARD_MOBILE_NAV_TOGGLE } from "@/components/dashboard-chrome"
-import { PantheonCloudMark } from "@/components/pantheon-cloud-mark"
+import { DualLoginMark } from "@/components/dual-login-mark"
 import {
   SIDEBAR_CATEGORIES,
   SIDEBAR_PAGE_BY_KEY,
@@ -276,12 +276,12 @@ function SidebarPanel({
                 style={{ color: C.ink }}
               >
                 <span className="inline-flex size-5 shrink-0 items-center justify-center">
-                  <PantheonCloudMark className="size-4" />
+                  <DualLoginMark className="size-4" />
                 </span>
                 <motion.li variants={variants}>
                   {!collapsed && (
                     <span className="block whitespace-nowrap text-xs font-semibold">
-                      Pantheon Cloud
+                      DualLogin
                     </span>
                   )}
                 </motion.li>

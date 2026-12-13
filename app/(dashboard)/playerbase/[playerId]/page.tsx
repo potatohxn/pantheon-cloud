@@ -114,7 +114,7 @@ export default async function PlayerDetailPage({
           <a href={`/playerbase/${mergeInfo.mergedInto.id}`} className="font-medium underline">
             {mergeInfo.mergedInto.name}
           </a>{" "}
-          and is deactivated. Its transactions now live on the main profile.
+          and is deactivated. Its records now live on the main profile.
         </div>
       )}
       <PlayerProfileClient

@@ -110,14 +110,14 @@ export const RedeemCard = memo(function RedeemCard({
 
           <div className="flex flex-wrap items-center gap-1 md:justify-self-end">
             <IconButton
-              label="View redeem"
+              label="View payout"
               onClick={() => onOpen(redeem.id)}
             >
               <Eye className="h-3 w-3" />
             </IconButton>
             {queue === "pending" && (
               <IconButton
-                label="Approve redeem"
+                label="Approve payout"
                 disabled={!isOwnLock || !canApprove}
                 onClick={() => onOpen(redeem.id, "approve")}
               >
@@ -126,7 +126,7 @@ export const RedeemCard = memo(function RedeemCard({
             )}
             {queue === "approved" && (
               <IconButton
-                label="Mark redeem paid"
+                label="Mark payout paid"
                 disabled={!isOwnLock || !canPay}
                 onClick={() => onOpen(redeem.id, "pay")}
               >
@@ -135,7 +135,7 @@ export const RedeemCard = memo(function RedeemCard({
             )}
             {queue !== "completed" && (
               <IconButton
-                label="Decline redeem"
+                label="Decline payout"
                 disabled={!isOwnLock || !canDecline}
                 onClick={() => onOpen(redeem.id, "decline")}
               >
@@ -144,7 +144,7 @@ export const RedeemCard = memo(function RedeemCard({
             )}
             {queue === "approved" && (
               <IconButton
-                label="Reverse redeem to pending"
+                label="Reverse payout to pending"
                 disabled={!isOwnLock || !canReverse}
                 onClick={() => onOpen(redeem.id, "reverse")}
               >
@@ -153,7 +153,7 @@ export const RedeemCard = memo(function RedeemCard({
             )}
             {queue === "completed" ? (
               <IconButton
-                label="Reverse redeem"
+                label="Reverse payout"
                 disabled={!canReverse}
                 onClick={() => onOpen(redeem.id, "reverse")}
               >
@@ -228,11 +228,11 @@ function LockButton({
   const disabled =
     processingLockId === redeem.id || (!!redeem.lockUserId && !isOwnLock && !canForceUnlock)
   const label = !isLocked
-    ? "Lock redeem"
+    ? "Lock payout"
     : isOwnLock
-      ? "Unlock redeem"
+      ? "Unlock payout"
       : canForceUnlock
-        ? "Force unlock redeem"
+        ? "Force unlock payout"
         : `Locked by ${redeem.lockHolder ?? "another user"}`
 
   return (

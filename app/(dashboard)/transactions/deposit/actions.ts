@@ -107,7 +107,7 @@ export async function createDeposit(raw: {
   }
 
   const result = await prisma.$transaction(async (tx) => {
-    const depositLabel = data.isRedeposit ? "ReDeposit" : "Deposit"
+    const depositLabel = data.isRedeposit ? "ReDeposit" : "Payment"
     const creationNote = `${depositLabel} created for ${data.amount.toFixed(2)} by "${session.user.username}".${
       data.notes?.trim() ? ` Initial note: ${data.notes.trim()}` : ""
     }`
@@ -170,7 +170,7 @@ export async function cancelDeposit(
 ): Promise<ActionResult> {
   const session = await requireSession()
   if (!(await roleHasPermission(session.user.role, "deposit.cancel"))) {
-    return { error: "You do not have permission to cancel deposits." }
+    return { error: "You do not have permission to cancel payments." }
   }
   const trimmed = reason.trim()
   if (trimmed.length < 5) return { error: "Reason must be at least 5 characters." }
@@ -190,13 +190,13 @@ export async function cancelDeposit(
       },
     })
     if (!transaction || transaction.type !== "DEPOSIT") {
-      return { error: "Deposit not found." }
+      return { error: "Payment not found." }
     }
     if (transaction.status === "CANCELLED") {
       return { error: "Already cancelled." }
     }
     if (transaction.status !== "COMPLETED") {
-      return { error: `Cannot cancel a deposit in status ${transaction.status}.` }
+      return { error: `Cannot cancel a payment in status ${transaction.status}.` }
     }
     await tx.transaction.update({
       where: { id: transactionId },
@@ -206,7 +206,7 @@ export async function cancelDeposit(
         processedByUserId: session.user.id,
         notes: appendNote(
           transaction.notes,
-          `Deposit cancelled by "${session.user.username}". Reason: ${trimmed}`,
+          `Payment cancelled by "${session.user.username}". Reason: ${trimmed}`,
         ),
       },
     })
@@ -225,7 +225,7 @@ export async function cancelDeposit(
         toStatus: "CANCELLED",
         previousFinalAmount: transaction.finalAmount,
         newFinalAmount: transaction.finalAmount,
-        note: `Deposit cancelled by "${session.user.username}". Reason: ${trimmed}`,
+        note: `Payment cancelled by "${session.user.username}". Reason: ${trimmed}`,
         actorUserId: session.user.id,
       },
     })

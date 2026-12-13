@@ -214,7 +214,7 @@ export function DepositForm({
         return
       }
       toast.success(
-        `${isRedeposit ? "ReDeposit" : "Deposit"} of ${formatAmount(amountNum)} recorded for ${player.playerName}`,
+        `${isRedeposit ? "ReDeposit" : "Payment"} of ${formatAmount(amountNum)} recorded for ${player.playerName}`,
       )
       router.push("/transactions")
       router.refresh()
@@ -238,10 +238,10 @@ export function DepositForm({
             className="text-2xl font-semibold tracking-tight"
             style={{ color: C.ink }}
           >
-            Add deposit
+            Add token
           </h1>
           <p className="text-sm" style={{ color: C.inkMuted }}>
-            Record a player deposit transaction.
+            Record a new player payment.
           </p>
         </div>
 
@@ -289,7 +289,7 @@ export function DepositForm({
                       <Field label="Game" required>
                         <Select value={gameId} onValueChange={setGameId}>
                           <SelectTrigger>
-                            <SelectValue placeholder="Pick the game this deposit funds" />
+                            <SelectValue placeholder="Pick the game this payment funds" />
                           </SelectTrigger>
                           <SelectContent>
                             {credentials.map((c) => (
@@ -327,9 +327,9 @@ export function DepositForm({
                         tone="neg"
                         icon={<AlertTriangle className="h-4 w-4" />}
                       >
-                        This player has no gaming credentials. A deposit must be
+                        This player has no gaming credentials. A payment must be
                         linked to a player, game, and Facebook page — add a game
-                        account to this player before recording a deposit.
+                        account to this player before recording a payment.
                       </Banner>
                       <SilverButton
                         type="button"
@@ -371,9 +371,9 @@ export function DepositForm({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: "easeOut" }}
             >
-              <FlatCard title="Transaction Details" icon={<StepNum n={3} />}>
+              <FlatCard title="Payment Details" icon={<StepNum n={3} />}>
                 <div className="space-y-4">
-                  <Field label="Deposit amount (USD)" required>
+                  <Field label="Payment amount (USD)" required>
                     <Input
                       id="amount"
                       type="number"
@@ -480,7 +480,7 @@ export function DepositForm({
                       className="flex-1 gap-2 px-4 py-2 text-sm"
                     >
                       <X className="h-4 w-4" />
-                      Cancel deposit
+                      Cancel payment
                     </SilverButton>
                     <SilverButton
                       type="button"
@@ -489,7 +489,7 @@ export function DepositForm({
                       className="flex-1 gap-2 px-4 py-2 text-sm"
                     >
                       <ArrowDownToLine className="h-4 w-4" />
-                      Review deposit
+                      Review payment
                     </SilverButton>
                   </div>
                 </div>
@@ -507,7 +507,7 @@ export function DepositForm({
           compact
         >
           <TransactionModalHeader
-            title="Confirm Deposit"
+            title="Confirm Payment"
             onClose={() => setConfirmOpen(false)}
             closeDisabled={isPending}
           />
@@ -534,8 +534,8 @@ export function DepositForm({
                 valueClassName={NUM}
               />
               <TransactionSnapshotField
-                label="Deposit Type"
-                value={isRedeposit ? "ReDeposit" : "Deposit"}
+                label="Payment Type"
+                value={isRedeposit ? "ReDeposit" : "Payment"}
               />
               <TransactionSnapshotField
                 label="Facebook Page Name"
@@ -643,7 +643,7 @@ export function DepositForm({
               disabled={isPending}
               className="px-4 py-2 text-sm"
             >
-              {isPending ? "Processing..." : "Confirm Deposit"}
+              {isPending ? "Processing..." : "Confirm Payment"}
             </SilverButton>
           </TransactionModalFooter>
         </TransactionModalFrame>
@@ -671,11 +671,10 @@ export function DepositForm({
                   className="text-lg font-semibold tracking-tight"
                   style={{ color: C.ink }}
                 >
-                  Cancel this deposit?
+                  Cancel this payment?
                 </h2>
                 <p className="text-sm" style={{ color: C.inkMuted }}>
-                  Your entries will be discarded and you&apos;ll return to the
-                  transactions page.
+                  Your entries will be discarded and you&apos;ll return to the Record History page.
                 </p>
               </div>
               <div className="mt-5 flex flex-col gap-2 sm:flex-row">

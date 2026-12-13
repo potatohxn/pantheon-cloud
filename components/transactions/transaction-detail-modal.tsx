@@ -86,7 +86,7 @@ function TransactionDetailModalContent({
             <Loader2 className="h-5 w-5 animate-spin" style={{ color: C.inkMuted }} />
           ) : (
             <p className="text-sm" style={{ color: C.inkMuted }}>
-              Transaction not found.
+              Record not found.
             </p>
           )}
         </div>
@@ -109,7 +109,7 @@ function TransactionDetailModalContent({
               toast.error(result.error)
               return
             }
-            toast.success("Deposit cancelled")
+            toast.success("Payment cancelled")
             onChanged?.()
             router.refresh()
             onClose()
@@ -120,7 +120,7 @@ function TransactionDetailModalContent({
     ) : undefined
   const headerActions = canCancelThisDeposit ? (
     <HeaderIconActionButton
-      label="Cancel deposit"
+      label="Cancel payment"
       onClick={() => setPanel("cancel")}
       disabled={isPending}
     >
@@ -183,7 +183,7 @@ function CancelDepositActionRail({
   disabled: boolean
 }) {
   return (
-    <CompactActionRail title="Cancel Deposit">
+    <CompactActionRail title="Cancel Payment">
       <RailCard>
         <NoteField
           label="Cancellation reason"

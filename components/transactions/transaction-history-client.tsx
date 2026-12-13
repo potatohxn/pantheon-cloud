@@ -101,12 +101,12 @@ const DEPOSIT_STATUS_OPTIONS: HistoryChoice[] = [
   {
     id: "REDEPOSIT",
     title: "ReDeposit",
-    subtitle: "Deposit without payment wallet",
+    subtitle: "Payment without a wallet",
   },
   {
     id: "CANCELLED",
     title: "Cancelled",
-    subtitle: "Cancelled deposits",
+    subtitle: "Cancelled payments",
   },
 ]
 
@@ -129,7 +129,7 @@ const REDEEM_STATUS_OPTIONS: HistoryChoice[] = [
   {
     id: "DECLINED",
     title: "Declined",
-    subtitle: "Declined redeems",
+    subtitle: "Declined payouts",
   },
 ]
 
@@ -210,11 +210,11 @@ function TransactionHistoryClientContent({
     () => transactions.reduce((sum, transaction) => sum + transaction.amount, 0),
     [transactions],
   )
-  const title = scope === "DEPOSIT" ? "View All Deposits" : "View All Redeems"
+  const title = scope === "DEPOSIT" ? "View All Payments" : "View All Payouts"
   const subtitle =
     scope === "DEPOSIT"
-      ? "Advanced deposit history search with audit filters."
-      : "Advanced redeem history search with audit filters."
+      ? "Advanced payment history search with audit filters."
+      : "Advanced payout history search with audit filters."
 
   function applySearch() {
     const params = new URLSearchParams()
@@ -336,7 +336,7 @@ function TransactionHistoryClientContent({
           <EmptyState
             icon={<Search className="h-5 w-5" />}
             title="No history found"
-            body="No transactions matched the selected filters."
+            body="No records matched the selected filters."
           />
         ) : (
           <div className="space-y-5">
@@ -433,7 +433,7 @@ function TransactionHistoryClientContent({
       <ChoiceCardsModal
         open={activeModal === "shift"}
         title="Select Shift"
-        description="Choose a work shift to filter transactions"
+        description="Choose a work shift to filter records"
         icon={<Clock3 className="h-4 w-4" />}
         options={SHIFT_OPTIONS}
         selected={shiftChoice}
@@ -447,8 +447,8 @@ function TransactionHistoryClientContent({
       />
       <ChoiceCardsModal
         open={activeModal === "status"}
-        title="Transaction Type"
-        description="Filter by transaction status"
+        title="Record Type"
+        description="Filter by record status"
         icon={<Filter className="h-4 w-4" />}
         options={scope === "DEPOSIT" ? DEPOSIT_STATUS_OPTIONS : REDEEM_STATUS_OPTIONS}
         selected={statusChoice}

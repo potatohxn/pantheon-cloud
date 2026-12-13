@@ -1,6 +1,6 @@
 import { renderTransactionHistoryPage } from "../transactions/transaction-history-page"
 
-export const metadata = { title: "All Deposits" }
+export const metadata = { title: "All Payments" }
 
 export default async function DepositsPage({
   searchParams,

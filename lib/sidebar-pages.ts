@@ -6,24 +6,24 @@ import { ROLES, type RoleName } from "@/lib/permission-types"
 export const SIDEBAR_PAGES = [
   // Main
   { key: "dashboard", label: "Dashboard", href: "/dashboard" },
-  { key: "transactions", label: "Transactions", href: "/transactions" },
+  { key: "transactions", label: "Record History", href: "/transactions" },
   // Player search moved to the global header command (⌘K). This key no longer
   // renders in the sidebar, but it stays here so it remains the longest-prefix
   // access guard for the /playerbase/[playerId] detail pages.
   { key: "playerbase", label: "Player Profiles", href: "/playerbase" },
   // Logs
-  { key: "deposits", label: "View All Deposits", href: "/deposits" },
-  { key: "redeems", label: "View All Redeems", href: "/redeems" },
+  { key: "deposits", label: "View All Payments", href: "/deposits" },
+  { key: "redeems", label: "View All Payouts", href: "/redeems" },
   // Redeems
-  { key: "redeems.pending", label: "Pending Redeems", href: "/redeems/pending" },
-  { key: "redeems.approved", label: "Approved Redeems", href: "/redeems/approved" },
-  { key: "redeems.completed", label: "Completed Redeems", href: "/redeems/completed" },
+  { key: "redeems.pending", label: "Pending Payouts", href: "/redeems/pending" },
+  { key: "redeems.approved", label: "Approved Payouts", href: "/redeems/approved" },
+  { key: "redeems.completed", label: "Completed Payouts", href: "/redeems/completed" },
   // Header quick-actions — not rendered in the sidebar (see SIDEBAR_CATEGORIES),
   // but kept here so per-role access is still enforced.
   { key: "playerbase.add", label: "Add New Player", href: "/playerbase/add" },
   { key: "playerbase.merge", label: "Merge Duplicates", href: "/playerbase/merge" },
-  { key: "deposits.new", label: "Add New Deposit", href: "/deposits/new" },
-  { key: "redeems.new", label: "Add New Redeem", href: "/redeems/new" },
+  { key: "deposits.new", label: "Add New Token", href: "/deposits/new" },
+  { key: "redeems.new", label: "Add New Payout", href: "/redeems/new" },
   // Marketing
   { key: "marketing", label: "Marketing", href: "/marketing" },
   // Management
@@ -75,7 +75,7 @@ export const SIDEBAR_CATEGORIES: SidebarCategory[] = [
   },
   {
     id: "redeems",
-    label: "Redeems",
+    label: "Payouts",
     keys: ["redeems.pending", "redeems.approved", "redeems.completed"],
   },
   {

@@ -121,7 +121,7 @@ export async function createRedeem(raw: {
       }", not the one selected.`,
     }
   }
-  const creationNote = `Redeem created for ${money(data.amount)} by "${session.user.username}".${
+  const creationNote = `Payout created for ${money(data.amount)} by "${session.user.username}".${
     data.notes?.trim() ? ` Initial note: ${data.notes.trim()}` : ""
   }`
   const transaction = await prisma.$transaction(async (tx) => {
@@ -165,7 +165,7 @@ export async function approveRedeem(
 ): Promise<ActionResult> {
   const session = await requireSession()
   if (!(await roleHasPermission(session.user.role, "redeem.approve"))) {
-    return { error: "You do not have permission to approve redeems." }
+    return { error: "You do not have permission to approve payouts." }
   }
   const canAdjustAmount = await roleHasPermission(
     session.user.role,
@@ -190,24 +190,24 @@ export async function approveRedeem(
         finalAmount: true,
       },
     })
-    if (!t || t.type !== "REDEEM") return { error: "Redeem not found." }
+    if (!t || t.type !== "REDEEM") return { error: "Payout not found." }
     if (t.status !== "PENDING") {
-      return { error: `Redeem is in status ${t.status}, not PENDING.` }
+      return { error: `Payout is in status ${t.status}, not PENDING.` }
     }
     if (!(await ownsQueueLock(tx, transactionId, "pending", session.user.id))) {
-      return { error: "Lock this redeem before approving it." }
+      return { error: "Lock this payout before approving it." }
     }
     const previousFinalAmount = Number(t.finalAmount)
     const amountChanged = previousFinalAmount !== raw.finalAmount
     if (amountChanged && !canAdjustAmount) {
-      return { error: "You do not have permission to adjust redeem amounts." }
+      return { error: "You do not have permission to adjust payout amounts." }
     }
 
     const approvalNote = amountChanged
-      ? `Redeem approved and amount adjusted from ${money(
+      ? `Payout approved and amount adjusted from ${money(
           previousFinalAmount,
         )} to ${money(raw.finalAmount)} by "${session.user.username}". Note: ${cleanNote}`
-      : `Redeem approved by "${session.user.username}". Note: ${cleanNote}`
+      : `Payout approved by "${session.user.username}". Note: ${cleanNote}`
     const nextNotes = appendNote(t.notes, approvalNote)
 
     await tx.transaction.update({
@@ -252,7 +252,7 @@ export async function payRedeem(
 ): Promise<ActionResult> {
   const session = await requireSession()
   if (!(await roleHasPermission(session.user.role, "redeem.pay"))) {
-    return { error: "You do not have permission to mark redeems paid." }
+    return { error: "You do not have permission to mark payouts paid." }
   }
   if (!raw.paymentPlatformId) return { error: "Payment platform is required." }
 
@@ -269,12 +269,12 @@ export async function payRedeem(
         createdAt: true,
       },
     })
-    if (!t || t.type !== "REDEEM") return { error: "Redeem not found." }
+    if (!t || t.type !== "REDEEM") return { error: "Payout not found." }
     if (t.status !== "APPROVED") {
-      return { error: `Redeem is in status ${t.status}, not APPROVED.` }
+      return { error: `Payout is in status ${t.status}, not APPROVED.` }
     }
     if (!(await ownsQueueLock(tx, transactionId, "approved", session.user.id))) {
-      return { error: "Lock this redeem before marking it paid." }
+      return { error: "Lock this payout before marking it paid." }
     }
     const platform = await tx.paymentPlatform.findUnique({
       where: { id: raw.paymentPlatformId },
@@ -282,7 +282,7 @@ export async function payRedeem(
     })
     if (!platform) return { error: "Payment platform not found." }
 
-    const paidNote = `Redeem paid with payment platform "${platform.name}" by "${session.user.username}".`
+    const paidNote = `Payout paid with payment platform "${platform.name}" by "${session.user.username}".`
     await tx.transaction.update({
       where: { id: transactionId },
       data: {
@@ -334,7 +334,7 @@ export async function declineRedeem(
 ): Promise<ActionResult> {
   const session = await requireSession()
   if (!(await roleHasPermission(session.user.role, "redeem.decline"))) {
-    return { error: "You do not have permission to decline redeems." }
+    return { error: "You do not have permission to decline payouts." }
   }
   if (reason.trim().length < NOTE_MIN) {
     return { error: `Reason must be at least ${NOTE_MIN} characters.` }
@@ -351,16 +351,16 @@ export async function declineRedeem(
         finalAmount: true,
       },
     })
-    if (!t || t.type !== "REDEEM") return { error: "Redeem not found." }
+    if (!t || t.type !== "REDEEM") return { error: "Payout not found." }
     if (t.status !== "PENDING" && t.status !== "APPROVED") {
-      return { error: `Cannot decline a redeem in status ${t.status}.` }
+      return { error: `Cannot decline a payout in status ${t.status}.` }
     }
     const lockType = t.status === "PENDING" ? "pending" : "approved"
     if (!(await ownsQueueLock(tx, transactionId, lockType, session.user.id))) {
-      return { error: "Lock this redeem before declining it." }
+      return { error: "Lock this payout before declining it." }
     }
 
-    const declinedNote = `Redeem declined by "${session.user.username}". Reason: ${reason.trim()}`
+    const declinedNote = `Payout declined by "${session.user.username}". Reason: ${reason.trim()}`
     await tx.transaction.update({
       where: { id: transactionId },
       data: {
@@ -402,7 +402,7 @@ export async function reverseRedeem(
 ): Promise<ActionResult> {
   const session = await requireSession()
   if (!(await roleHasPermission(session.user.role, "redeem.reverse"))) {
-    return { error: "You do not have permission to reverse redeems." }
+    return { error: "You do not have permission to reverse payouts." }
   }
   const reason = raw.reason.trim()
   if (reason.length < NOTE_MIN) {
@@ -425,21 +425,21 @@ export async function reverseRedeem(
         processedBy: { select: { username: true } },
       },
     })
-    if (!t || t.type !== "REDEEM") return { error: "Redeem not found." }
+    if (!t || t.type !== "REDEEM") return { error: "Payout not found." }
     if (t.status !== "PAID" && t.status !== "APPROVED") {
-      return { error: "Only paid or approved redeems can be reversed." }
+      return { error: "Only paid or approved payouts can be reversed." }
     }
     if (t.status === "APPROVED" && raw.targetStatus !== "PENDING") {
-      return { error: "Approved redeems can only be reversed to pending." }
+      return { error: "Approved payouts can only be reversed to pending." }
     }
     if (
       t.status === "APPROVED" &&
       !(await ownsQueueLock(tx, transactionId, "approved", session.user.id))
     ) {
-      return { error: "Lock this redeem before reversing it." }
+      return { error: "Lock this payout before reversing it." }
     }
 
-    const note = `Redeem reversed to "${raw.targetStatus.toLowerCase()}" by "${session.user.username}". Reason: ${reason}`
+    const note = `Payout reversed to "${raw.targetStatus.toLowerCase()}" by "${session.user.username}". Reason: ${reason}`
 
     // Optimistic guard: only transition if the row is still in the status we
     // read. A concurrent reversal (PAID has no queue lock) would otherwise let
@@ -457,7 +457,7 @@ export async function reverseRedeem(
       },
     })
     if (transition.count === 0) {
-      return { error: "This redeem was just changed by someone else. Refresh and try again." }
+      return { error: "This payout was just changed by someone else. Refresh and try again." }
     }
     await tx.approvedRedeemLock.deleteMany({ where: { transactionId } })
     await tx.pendingRedeemLock.deleteMany({ where: { transactionId } })

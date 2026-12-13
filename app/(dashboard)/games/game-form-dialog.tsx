@@ -90,7 +90,7 @@ export function GameFormDialog(props: Props) {
             subtitle={
               step === "confirm"
                 ? "Review the details before saving."
-                : "A game title referenced by transactions."
+                : "A game title referenced by records."
             }
             onClose={() => !isPending && setOpen(false)}
           />

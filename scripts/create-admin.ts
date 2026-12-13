@@ -50,7 +50,7 @@ function readSecret(prompt: string): Promise<string> {
 async function main() {
   const rl: Interface = createInterface({ input: process.stdin, output: process.stdout })
 
-  console.log("\n— Pantheon: create user —\n")
+  console.log("\n— DualLogin: create user —\n")
 
   const username = (await rl.question("Username: ")).trim().toLowerCase()
   if (!username) throw new Error("Username is required")

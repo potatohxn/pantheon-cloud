@@ -119,7 +119,7 @@ export function AuthPage({ reason }: { reason?: string } = {}) {
           }}
         />
         <p className="relative z-20 text-xl font-semibold tracking-tight">
-          Pantheon
+          DualLogin
         </p>
         <div className="relative z-20 mt-auto max-w-md">
           <motion.blockquote
@@ -145,7 +145,7 @@ export function AuthPage({ reason }: { reason?: string } = {}) {
 
       <section className="relative flex min-h-screen flex-col justify-center p-4 sm:p-8">
         <div className="mx-auto w-full max-w-sm space-y-7">
-          <p className="text-xl font-semibold tracking-tight lg:hidden">Pantheon</p>
+          <p className="text-xl font-semibold tracking-tight lg:hidden">DualLogin</p>
 
           <div className="space-y-1">
             <h1 className="text-2xl font-semibold tracking-tight">Sign In</h1>

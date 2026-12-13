@@ -82,22 +82,22 @@ function lockTypeForQueue(queue: QueueKind): LockType | null {
 function queueCopy(queue: QueueKind) {
   if (queue === "pending") {
     return {
-      sectionTitle: "Pending Redeems",
-      emptyTitle: "No pending redeems found",
-      emptyCopy: "New redeem requests will appear here automatically.",
+      sectionTitle: "Pending Payouts",
+      emptyTitle: "No pending payouts found",
+      emptyCopy: "New payout requests will appear here automatically.",
     }
   }
   if (queue === "approved") {
     return {
-      sectionTitle: "Approved Redeems",
-      emptyTitle: "No Approved Redeems",
-      emptyCopy: "All approved redeems have been completed or there are none pending.",
+      sectionTitle: "Approved Payouts",
+      emptyTitle: "No Approved Payouts",
+      emptyCopy: "All approved payouts have been completed or there are none pending.",
     }
   }
   return {
-    sectionTitle: "Completed Redeems",
-    emptyTitle: "No Completed Redeems",
-    emptyCopy: "No redeems have been completed today or yesterday.",
+    sectionTitle: "Completed Payouts",
+    emptyTitle: "No Completed Payouts",
+    emptyCopy: "No payouts have been completed today or yesterday.",
   }
 }
 
@@ -341,9 +341,9 @@ export function RedeemsClient({
           return
         }
 
-        if (!redeem.lockUserId) toast.success("Redeem locked for 30 minutes")
-        else if (isOwnLock) toast.success("Redeem unlocked")
-        else toast.success("Redeem force unlocked")
+        if (!redeem.lockUserId) toast.success("Payout locked for 30 minutes")
+        else if (isOwnLock) toast.success("Payout unlocked")
+        else toast.success("Payout force unlocked")
         setLiveRedeems((current) =>
           current.map((row) =>
             row.id === redeem.id
@@ -429,7 +429,7 @@ export function RedeemsClient({
 
         {queue === "pending" && (
           <FlatCard
-            title={`Locked Redeems (${selfLockedRedeems.length})`}
+            title={`Locked Payouts (${selfLockedRedeems.length})`}
             icon={<Users className="h-4 w-4" />}
           >
             {selfLockedRedeems.length === 0 ? (
@@ -439,10 +439,10 @@ export function RedeemsClient({
                   style={{ color: C.inkSubtle }}
                 />
                 <p className="text-sm" style={{ color: C.inkMuted }}>
-                  You have no locked redeems at the moment.
+                  You have no locked payouts at the moment.
                 </p>
                 <p className="mt-1 text-xs" style={{ color: C.inkSubtle }}>
-                  Lock redeems from the pending section to work on them exclusively.
+                  Lock payouts from the pending section to work on them exclusively.
                 </p>
               </div>
             ) : (
@@ -618,7 +618,7 @@ function SearchPanel({
 
   return (
     <FlatCard
-      title="Search Redeems by Facebook Page"
+      title="Search Payouts by Facebook Page"
       icon={<Search className="h-4 w-4" />}
     >
       {selectedFacebookPage ? (

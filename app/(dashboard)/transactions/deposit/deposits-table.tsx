@@ -47,7 +47,7 @@ export function DepositsTable({
 
   const handleCancel = (id: string, playerName: string, amount: number) => {
     const reason = prompt(
-      `Cancel deposit of ${formatAmount(amount)} for ${playerName}? Type a reason (≥5 chars):`,
+      `Cancel payment of ${formatAmount(amount)} for ${playerName}? Type a reason (≥5 chars):`,
     )
     if (reason === null) return
     startTransition(async () => {
@@ -56,7 +56,7 @@ export function DepositsTable({
         toast.error(result.error)
         return
       }
-      toast.success("Deposit cancelled")
+      toast.success("Payment cancelled")
       router.refresh()
     })
   }
@@ -64,7 +64,7 @@ export function DepositsTable({
   if (deposits.length === 0) {
     return (
       <div className="rounded-lg border border-dashed p-12 text-center text-muted-foreground">
-        No deposits yet.
+        No payments yet.
       </div>
     )
   }
@@ -90,7 +90,7 @@ export function DepositsTable({
                   <Button
                     variant="ghost"
                     size="icon"
-                    aria-label="View deposit"
+                    aria-label="View payment"
                     onClick={() => setSelectedTransactionId(d.id)}
                   >
                     <Eye className="h-4 w-4" />
@@ -101,7 +101,7 @@ export function DepositsTable({
                     <Button
                       variant="ghost"
                       size="icon"
-                      aria-label="Cancel deposit"
+                      aria-label="Cancel payment"
                       disabled={isPending}
                       onClick={() => handleCancel(d.id, d.playerName, d.amount)}
                     >
@@ -119,7 +119,7 @@ export function DepositsTable({
                 <DepositMetric label="Page" value={d.pageName ?? "—"} />
                 <DepositMetric label="Game" value={d.gameName ?? "—"} />
                 <DepositMetric label="Platform" value={d.platformName ?? "—"} />
-                <DepositMetric label="Agent" value={d.agentName ?? "—"} />
+                <DepositMetric label="Executive" value={d.agentName ?? "—"} />
               </div>
 
               <div className="rounded-md bg-muted/40 p-2 text-right">
@@ -142,7 +142,7 @@ export function DepositsTable({
             <TableHead>Page</TableHead>
             <TableHead>Game</TableHead>
             <TableHead>Platform</TableHead>
-            <TableHead>Agent</TableHead>
+            <TableHead>Executive</TableHead>
             <TableHead className="text-right">Amount</TableHead>
             <TableHead></TableHead>
           </TableRow>
@@ -178,7 +178,7 @@ export function DepositsTable({
                     <Button
                       variant="ghost"
                       size="icon"
-                      aria-label="View deposit"
+                      aria-label="View payment"
                       onClick={() => setSelectedTransactionId(d.id)}
                     >
                       <Eye className="h-4 w-4" />
@@ -189,7 +189,7 @@ export function DepositsTable({
                       <Button
                         variant="ghost"
                         size="icon"
-                        aria-label="Cancel deposit"
+                        aria-label="Cancel payment"
                         disabled={isPending}
                         onClick={() => handleCancel(d.id, d.playerName, d.amount)}
                       >

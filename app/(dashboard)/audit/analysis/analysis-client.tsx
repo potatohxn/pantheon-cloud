@@ -176,8 +176,8 @@ export function AnalysisClient({
 
   const ratioData = useMemo(
     () => [
-      { name: "Deposits", value: totals.depositTotal },
-      { name: "Redeems", value: totals.redeemTotal },
+      { name: "Payments", value: totals.depositTotal },
+      { name: "Payouts", value: totals.redeemTotal },
     ],
     [totals.depositTotal, totals.redeemTotal],
   )
@@ -213,7 +213,7 @@ export function AnalysisClient({
             Financial Analysis
           </h1>
           <p className="text-sm" style={{ color: C.inkMuted }}>
-            Deposits, redeems, and net position with complete data validation.
+            Payments, payouts, and net position with complete data validation.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
@@ -373,7 +373,7 @@ export function AnalysisClient({
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             <KpiCard
               icon={<ArrowDownLeft className="h-4 w-4" />}
-              label="Total Deposits"
+              label="Total Payments"
               value={formatAmount(totals.depositTotal)}
               subtext={`${totals.depositCount.toLocaleString()} completed`}
             />
@@ -381,11 +381,11 @@ export function AnalysisClient({
               icon={<Repeat className="h-4 w-4" />}
               label="ReDeposits"
               value={formatAmount(totals.redepositTotal)}
-              subtext={`${totals.redepositCount.toLocaleString()} • not in deposits or net`}
+              subtext={`${totals.redepositCount.toLocaleString()} • not in payments or net`}
             />
             <KpiCard
               icon={<ArrowUpRight className="h-4 w-4" />}
-              label="Total Redeems"
+              label="Total Payouts"
               value={formatAmount(totals.redeemTotal)}
               subtext={`${totals.redeemCount.toLocaleString()} adjusted`}
             />
@@ -404,7 +404,7 @@ export function AnalysisClient({
             />
             <KpiCard
               icon={<Activity className="h-4 w-4" />}
-              label="Transactions"
+              label="Records"
               value={totalTransactions.toLocaleString()}
               subtext="All activity"
             />
@@ -412,7 +412,7 @@ export function AnalysisClient({
 
           {/* Single-day view — deposits vs redeems for each Dhaka hour */}
           {hourlySeries && (
-            <FlatCard title="Deposits vs. Redeems by Hour">
+            <FlatCard title="Payments vs. Payouts by Hour">
               <div className="h-56 sm:h-64 md:h-72">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={hourlySeries} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
@@ -425,8 +425,8 @@ export function AnalysisClient({
                       labelStyle={tooltipLabelStyle}
                       formatter={tooltipFmt}
                     />
-                    <Bar dataKey="depositTotal" name="Deposits" fill={C.chartDeposit} radius={[3, 3, 0, 0]} />
-                    <Bar dataKey="redeemTotal" name="Redeems" fill={C.chartRedeem} radius={[3, 3, 0, 0]} />
+                    <Bar dataKey="depositTotal" name="Payments" fill={C.chartDeposit} radius={[3, 3, 0, 0]} />
+                    <Bar dataKey="redeemTotal" name="Payouts" fill={C.chartRedeem} radius={[3, 3, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -436,7 +436,7 @@ export function AnalysisClient({
           {/* Charts */}
           {showCharts && (
             <div className="space-y-3">
-              <FlatCard title="Deposits vs. Redeems">
+              <FlatCard title="Payments vs. Payouts">
                 <div className="h-56 sm:h-64 md:h-72">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={series} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
@@ -449,15 +449,15 @@ export function AnalysisClient({
                         labelStyle={tooltipLabelStyle}
                         formatter={tooltipFmt}
                       />
-                      <Bar dataKey="depositTotal" name="Deposits" fill={C.chartDeposit} radius={[3, 3, 0, 0]} />
-                      <Bar dataKey="redeemTotal" name="Redeems" fill={C.chartRedeem} radius={[3, 3, 0, 0]} />
+                      <Bar dataKey="depositTotal" name="Payments" fill={C.chartDeposit} radius={[3, 3, 0, 0]} />
+                      <Bar dataKey="redeemTotal" name="Payouts" fill={C.chartRedeem} radius={[3, 3, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
               </FlatCard>
 
               <div className="grid gap-3 lg:grid-cols-2">
-                <FlatCard title="Deposits Over Time">
+                <FlatCard title="Payments Over Time">
                   <div className="h-64">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={series} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
@@ -470,12 +470,12 @@ export function AnalysisClient({
                           labelStyle={tooltipLabelStyle}
                           formatter={tooltipFmt}
                         />
-                        <Bar dataKey="depositTotal" name="Deposits" fill={C.chartDeposit} radius={[3, 3, 0, 0]} />
+                        <Bar dataKey="depositTotal" name="Payments" fill={C.chartDeposit} radius={[3, 3, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
                 </FlatCard>
-                <FlatCard title="Redeems Over Time">
+                <FlatCard title="Payouts Over Time">
                   <div className="h-64">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={series} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
@@ -488,7 +488,7 @@ export function AnalysisClient({
                           labelStyle={tooltipLabelStyle}
                           formatter={tooltipFmt}
                         />
-                        <Bar dataKey="redeemTotal" name="Redeems" fill={C.chartRedeem} radius={[3, 3, 0, 0]} />
+                        <Bar dataKey="redeemTotal" name="Payouts" fill={C.chartRedeem} radius={[3, 3, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -530,7 +530,7 @@ export function AnalysisClient({
                     </div>
                   </FlatCard>
                 </div>
-                <FlatCard title="Deposit / Redeem Ratio">
+                <FlatCard title="Payment / Payout Ratio">
                   <div className="flex h-64 items-center justify-center">
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
@@ -812,8 +812,8 @@ function BreakdownTable({ rows, emptyLabel }: { rows: BreakdownRow[]; emptyLabel
                 #
               </th>
               <Header label={emptyLabel} sortByKey="label" align="left" />
-              <Header label="Deposits" sortByKey="depositTotal" />
-              <Header label="Redeems" sortByKey="redeemTotal" />
+              <Header label="Payments" sortByKey="depositTotal" />
+              <Header label="Payouts" sortByKey="redeemTotal" />
               <Header label="Net" sortByKey="net" />
               <Header label="Txns" sortByKey="txns" />
             </tr>

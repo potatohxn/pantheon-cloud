@@ -1,6 +1,6 @@
 import { renderRedeemQueuePage } from "../redeem-queue-page"
 
-export const metadata = { title: "Pending Redeems" }
+export const metadata = { title: "Pending Payouts" }
 
 export default async function PendingRedeemsPage() {
   return renderRedeemQueuePage("pending")

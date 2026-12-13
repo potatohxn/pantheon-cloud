@@ -354,7 +354,7 @@ export function ShiftAnalysisClient({
 
       {/* Graph: single-day view — deposits vs redeems for each Dhaka hour */}
       {hourlySeries && (
-        <FlatCard title="Deposits vs. Redeems by Hour">
+        <FlatCard title="Payments vs. Payouts by Hour">
           <div className="h-56 sm:h-64 md:h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={hourlySeries} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
@@ -367,8 +367,8 @@ export function ShiftAnalysisClient({
                   labelStyle={tooltipLabelStyle}
                   formatter={tooltipFmt}
                 />
-                <Bar dataKey="depositTotal" name="Deposits" fill={C.chartDeposit} radius={[3, 3, 0, 0]} />
-                <Bar dataKey="redeemTotal" name="Redeems" fill={C.chartRedeem} radius={[3, 3, 0, 0]} />
+                <Bar dataKey="depositTotal" name="Payments" fill={C.chartDeposit} radius={[3, 3, 0, 0]} />
+                <Bar dataKey="redeemTotal" name="Payouts" fill={C.chartRedeem} radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -377,7 +377,7 @@ export function ShiftAnalysisClient({
 
       {/* Graph: deposits vs redeems over time, each bar split by shift */}
       {showCharts && (
-        <FlatCard title="Deposits vs Redeems Over Time (split by shift)">
+        <FlatCard title="Payments vs Payouts Over Time (split by shift)">
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={series} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
@@ -518,7 +518,7 @@ function ShiftKpiCard({
       </div>
       <div className="space-y-2 text-sm">
         <div className="flex items-center justify-between">
-          <span style={{ color: C.inkMuted }}>Deposits</span>
+          <span style={{ color: C.inkMuted }}>Payments</span>
           <span className={NUM} style={{ color: C.pos }}>{formatAmount(depositTotal)}</span>
         </div>
         <div className="flex items-center justify-between">
@@ -526,7 +526,7 @@ function ShiftKpiCard({
           <span className={NUM} style={{ color: C.inkMuted }}>{formatAmount(redepositTotal)}</span>
         </div>
         <div className="flex items-center justify-between">
-          <span style={{ color: C.inkMuted }}>Redeems</span>
+          <span style={{ color: C.inkMuted }}>Payouts</span>
           <span className={NUM} style={{ color: C.neg }}>{formatAmount(redeemTotal)}</span>
         </div>
         <div className="my-2 h-px" style={{ background: C.border }} />
@@ -629,7 +629,7 @@ function ShiftBreakdownTable({ rows, emptyLabel }: { rows: ShiftAxisRow[]; empty
   const ShiftCell = ({ d }: { d: ShiftAxisRow["night"] }) => (
     <td
       className={`whitespace-nowrap px-3 py-2.5 text-right text-sm font-medium ${NUM}`}
-      title={`Deposits ${formatAmount(d.depositTotal)} / Redeems ${formatAmount(d.redeemTotal)}`}
+      title={`Payments ${formatAmount(d.depositTotal)} / Payouts ${formatAmount(d.redeemTotal)}`}
     >
       <span style={{ color: C.pos }}>{formatAmount(d.depositTotal)}</span>
       <span style={{ color: C.inkSubtle }}> / </span>
@@ -640,7 +640,7 @@ function ShiftBreakdownTable({ rows, emptyLabel }: { rows: ShiftAxisRow[]; empty
   const FooterCell = ({ t }: { t: { dep: number; red: number } }) => (
     <td
       className={`whitespace-nowrap px-3 py-2.5 text-right text-sm font-semibold ${NUM}`}
-      title={`Deposits ${formatAmount(t.dep)} / Redeems ${formatAmount(t.red)}`}
+      title={`Payments ${formatAmount(t.dep)} / Payouts ${formatAmount(t.red)}`}
     >
       <span style={{ color: C.pos }}>{formatAmount(t.dep)}</span>
       <span style={{ color: C.inkSubtle }}> / </span>
@@ -696,7 +696,7 @@ function ShiftBreakdownTable({ rows, emptyLabel }: { rows: ShiftAxisRow[]; empty
                   <ShiftCell d={r.evening} />
                   <td
                     className={`whitespace-nowrap px-3 py-2.5 text-right text-sm ${NUM}`}
-                    title="Completed deposits / Paid redeems"
+                    title="Completed payments / Paid payouts"
                   >
                     <span style={{ color: C.pos }}>{txCounts(r).dep.toLocaleString()}</span>
                     <span style={{ color: C.inkSubtle }}> / </span>

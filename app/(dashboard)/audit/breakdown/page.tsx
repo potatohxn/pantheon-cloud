@@ -56,7 +56,7 @@ export default async function BreakdownPage({
       <div>
         <h1 className="text-2xl font-bold">Breakdown — by {AXIS_LABELS[axis]}</h1>
         <p className="text-sm text-muted-foreground">
-          Excludes DECLINED rows. Sorted by combined deposit + redeem totals.
+          Excludes DECLINED rows. Sorted by combined payment + payout totals.
         </p>
       </div>
 
@@ -79,7 +79,7 @@ export default async function BreakdownPage({
 
       {rows.length === 0 ? (
         <div className="rounded-lg border border-dashed p-12 text-center text-muted-foreground">
-          No completed transactions in this range.
+          No completed records in this range.
         </div>
       ) : (
         <div className="rounded-lg border">
@@ -87,8 +87,8 @@ export default async function BreakdownPage({
             <TableHeader>
               <TableRow>
                 <TableHead>{AXIS_LABELS[axis]}</TableHead>
-                <TableHead className="text-right">Deposits</TableHead>
-                <TableHead className="text-right">Redeems</TableHead>
+                <TableHead className="text-right">Payments</TableHead>
+                <TableHead className="text-right">Payouts</TableHead>
                 <TableHead className="text-right">Net</TableHead>
               </TableRow>
             </TableHeader>

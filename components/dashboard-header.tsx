@@ -103,10 +103,10 @@ function QuickActionsMenu() {
         <QuickActionItem href="/playerbase/add" label="New Player">
           <UserRoundPlus className="h-4 w-4" />
         </QuickActionItem>
-        <QuickActionItem href="/deposits/new" label="New Deposit">
+        <QuickActionItem href="/deposits/new" label="New Token">
           <BanknoteArrowDown className="h-4 w-4" />
         </QuickActionItem>
-        <QuickActionItem href="/redeems/new" label="New Redeem">
+        <QuickActionItem href="/redeems/new" label="New Payout">
           <BanknoteArrowUp className="h-4 w-4" />
         </QuickActionItem>
       </DropdownMenuContent>

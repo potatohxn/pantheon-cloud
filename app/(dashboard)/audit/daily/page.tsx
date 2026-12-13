@@ -37,8 +37,8 @@ export default async function AuditDailyPage({
         <p className="text-sm text-muted-foreground">
           Last {days} days, Asia/Dhaka boundaries.{" "}
           <span className="text-green-400">{formatAmount(totals.depositTotal)}</span>{" "}
-          deposits, <span className="text-red-400">{formatAmount(totals.redeemTotal)}</span>{" "}
-          redeems, net{" "}
+          payments, <span className="text-red-400">{formatAmount(totals.redeemTotal)}</span>{" "}
+          payouts, net{" "}
           <span
             className={`font-semibold ${
               totals.net >= 0 ? "text-green-400" : "text-red-400"
@@ -90,8 +90,8 @@ export default async function AuditDailyPage({
           <TableHeader>
             <TableRow>
               <TableHead>Date (Dhaka)</TableHead>
-              <TableHead className="text-right">Deposits</TableHead>
-              <TableHead className="text-right">Redeems</TableHead>
+              <TableHead className="text-right">Payments</TableHead>
+              <TableHead className="text-right">Payouts</TableHead>
               <TableHead className="text-right">Net</TableHead>
             </TableRow>
           </TableHeader>

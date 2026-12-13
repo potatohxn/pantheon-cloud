@@ -1,6 +1,6 @@
 import { renderTransactionListPage } from "../transaction-list-page"
 
-export const metadata = { title: "Deposits" }
+export const metadata = { title: "Payments" }
 
 export default async function LegacyDepositsPage() {
   return renderTransactionListPage({

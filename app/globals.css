@@ -93,7 +93,7 @@
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
   .dark {
-    /* Pantheon palette: slate-900 → purple-900 → slate-900 gradient on the
+    /* DualLogin palette: slate-900 → purple-900 → slate-900 gradient on the
        content area; cards float on top as glass. Body itself is slate-900. */
     --background: 222 47% 7%; /* slate-900 */
     --foreground: 210 40% 98%;
@@ -134,7 +134,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Pantheon utilities
+   DualLogin utilities
    --------------------------------------------------------------------------- */
 
 /* Glass card — drop this class on any container to get the canonical
@@ -181,7 +181,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Sonner toasts - neutral Pantheon treatment
+   Sonner toasts - neutral DualLogin treatment
    --------------------------------------------------------------------------- */
 
 [data-sonner-toaster].tp-toaster {

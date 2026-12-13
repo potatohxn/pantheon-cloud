@@ -13,17 +13,17 @@ import {
 
 const COPY = {
   pending: {
-    title: "Pending Redeems",
+    title: "Pending Payouts",
     subtitle: "Review withdrawal requests waiting for approval.",
     status: "PENDING",
   },
   approved: {
-    title: "Approved Redeems",
+    title: "Approved Payouts",
     subtitle: "Work approved withdrawals that are ready to be paid.",
     status: "APPROVED",
   },
   completed: {
-    title: "Completed Redeems",
+    title: "Completed Payouts",
     subtitle: "Paid withdrawals recorded for audit and reversal history.",
     status: "PAID",
   },

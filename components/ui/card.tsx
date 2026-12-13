@@ -3,7 +3,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 /**
- * Pantheon-style Card: glassmorphic by default
+ * DualLogin-style Card: glassmorphic by default
  * (`bg-white/5 backdrop-blur-xl border-white/10 rounded-2xl`). Use the
  * standard shadcn className override pattern to opt out per-instance.
  */

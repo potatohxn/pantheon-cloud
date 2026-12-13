@@ -115,7 +115,7 @@ export function PageDetailDialog({
           >
             <p className="text-xs" style={{ color: C.ink }}>
               Delete <span className="font-semibold">{page.name}</span>?
-              Transactions or players referencing this page will block the
+              Records or players referencing this page will block the
               delete.
             </p>
           </div>

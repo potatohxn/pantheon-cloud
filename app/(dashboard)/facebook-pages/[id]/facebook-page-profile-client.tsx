@@ -176,7 +176,7 @@ export function FacebookPageProfileClient({
           >
             <ThemedTab value="transactions">
               <Receipt className="mr-1.5 h-3.5 w-3.5" />
-              Transactions ({transactions.length})
+              Record History ({transactions.length})
             </ThemedTab>
             <ThemedTab value="players">
               <Users className="mr-1.5 h-3.5 w-3.5" />
@@ -186,7 +186,7 @@ export function FacebookPageProfileClient({
 
           <TabsContent value="transactions">
             {transactions.length === 0 ? (
-              <EmptyBreakdown label="Transaction" />
+              <EmptyBreakdown label="Record" />
             ) : (
               <div className="mt-4 max-h-[600px] overflow-y-auto">
                 <div className={`grid gap-3 ${CARD_GRID}`}>
@@ -410,11 +410,11 @@ function PlayerDetailModal({
 
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <DetailRow
-            label="Deposits"
+            label="Payments"
             value={formatAmount(player.deposits)}
           />
           <DetailRow
-            label="Redeems"
+            label="Payouts"
             value={formatAmount(player.redeems)}
           />
           <DetailRow

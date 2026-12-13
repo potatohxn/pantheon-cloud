@@ -76,8 +76,8 @@ type FilterState = {
 
 const TYPE_OPTIONS: { id: TxType; name: string }[] = [
   { id: "all", name: "All" },
-  { id: "DEPOSIT", name: "Deposit" },
-  { id: "REDEEM", name: "Redeem" },
+  { id: "DEPOSIT", name: "Payment" },
+  { id: "REDEEM", name: "Payout" },
 ]
 
 // Status options are type-specific. Type "All" (the combined view) has no
@@ -422,7 +422,7 @@ export function TransactionsClient({
                 className="rounded-lg border border-dashed py-16 text-center text-sm"
                 style={{ borderColor: C.border, color: C.inkSubtle }}
               >
-                No transactions match the current filters.
+                No records match the current filters.
               </div>
             ) : (
               <>
@@ -952,7 +952,7 @@ function useCardCtx(t: TxRow): CardCtx {
     (!isDeposit && t.status === "DECLINED")
   const amountColor = voided ? C.inkSubtle : isDeposit ? C.pos : C.neg
   const typeColor = isDeposit ? C.pos : C.neg
-  const typeLabel = isDeposit ? "Deposit" : "Redeem"
+  const typeLabel = isDeposit ? "Payment" : "Payout"
 
   let statusLabel: string = t.status
   if (isDeposit) {

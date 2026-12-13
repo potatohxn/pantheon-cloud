@@ -45,7 +45,7 @@ const ROLE_COPY: Record<
   },
   SUPERVISOR: {
     title: "Supervisors",
-    description: "Shift oversight of executives and redeem approvals",
+    description: "Shift oversight of executives and payout approvals",
   },
   FINANCE: {
     title: "Finance",

@@ -250,7 +250,7 @@ export function OutreachClient({ pages }: Props) {
             </Select>
           </Field>
 
-          <Field label="Min deposit">
+          <Field label="Min payment">
             <input
               type="number"
               inputMode="numeric"
@@ -332,7 +332,7 @@ export function OutreachClient({ pages }: Props) {
                 <tr style={{ color: C.inkSubtle }}>
                   <Th>Player name</Th>
                   <Th>Username</Th>
-                  <Th align="right">Deposits</Th>
+                  <Th align="right">Payments</Th>
                   <Th align="right">Net revenue</Th>
                   <Th>Last active</Th>
                   <Th>Last outreach</Th>
@@ -399,7 +399,7 @@ export function OutreachClient({ pages }: Props) {
                               style={{ color: C.inkSubtle }}
                             >
                               {row.converted
-                                ? "Deposited after contact ✅"
+                                ? "Paid after contact ✅"
                                 : OUTCOME_LABELS[row.lastOutcome]}
                               {row.lastNote ? ` · ${row.lastNote}` : ""}
                               {row.lastAgent ? ` · ${row.lastAgent}` : ""}
@@ -517,17 +517,17 @@ const CATEGORY_HELP: { label: string; window: string; body: string }[] = [
   {
     label: "New Arrivals",
     window: "1–3 days",
-    body: "Just made their first real deposit, within the last 3 days. Reach out fast and get them to deposit a second time before the excitement fades.",
+    body: "Just made their first real payment, within the last 3 days. Reach out fast and get them to pay a second time before the excitement fades.",
   },
   {
     label: "Active",
     window: "0–5 days",
-    body: "Depositing regularly and haven't gone quiet for more than 5 days. No need to win them back — tell them about new offers or thank them for staying.",
+    body: "Paying regularly and haven't gone quiet for more than 5 days. No need to win them back — tell them about new offers or thank them for staying.",
   },
   {
     label: "At-Risk",
     window: "5–10 days",
-    body: "Haven't deposited for 5 to 10 days. They're starting to slip — a quick, friendly nudge now is the easiest way to keep them.",
+    body: "Haven't paid for 5 to 10 days. They're starting to slip — a quick, friendly nudge now is the easiest way to keep them.",
   },
   {
     label: "Cooling",
@@ -542,7 +542,7 @@ const CATEGORY_HELP: { label: string; window: string; body: string }[] = [
   {
     label: "Inactive",
     window: "60–80 days",
-    body: "Almost lost — no deposit for 60 to 80 days. Worth one strong win-back attempt before they're gone for good.",
+    body: "Almost lost — no payment for 60 to 80 days. Worth one strong win-back attempt before they're gone for good.",
   },
   {
     label: "Lost",
@@ -550,19 +550,19 @@ const CATEGORY_HELP: { label: string; window: string; body: string }[] = [
     body: "Gone for more than 80 days. Hard to win back, so only message them with a big offer or when you're working the whole list.",
   },
   {
-    label: "Leads — never deposited",
-    window: "no real deposit",
-    body: "Never put real money in — including players who only ever redeposited winnings or got paid out. Your goal is that first real deposit; a welcome bonus usually gets them started.",
+    label: "Leads — never paid",
+    window: "no real payment",
+    body: "Never put real money in — including players who only ever redeposited winnings or got paid out. Your goal is that first real payment; a welcome bonus usually gets them started.",
   },
   {
     label: "High rollers",
     window: "biggest spenders",
-    body: "The players who deposit the most overall. Use the “Min deposit” box to set the bar. Treat them like VIPs with personal messages.",
+    body: "The players who pay the most overall. Use the “Min payment” box to set the bar. Treat them like VIPs with personal messages.",
   },
   {
     label: "Highest net revenue",
     window: "most profitable",
-    body: "The players we've made the most money from (deposits minus what they cashed out). Our most valuable people — keep them happy.",
+    body: "The players we've made the most money from (payments minus what they cashed out). Our most valuable people — keep them happy.",
   },
   {
     label: "All players",
@@ -586,7 +586,7 @@ function CategoriesDialog({
           <DialogTitle>What the categories mean</DialogTitle>
           <DialogDescription>
             Each category is just a group of players sorted by how recently
-            they&apos;ve deposited (or by how much they&apos;re worth). Pick one
+            they&apos;ve paid (or by how much they&apos;re worth). Pick one
             to get a ready-made list to message.
           </DialogDescription>
         </DialogHeader>
@@ -861,7 +861,7 @@ function HistoryDialog({
             Approach history{target ? ` — ${target.name}` : ""}
           </DialogTitle>
           <DialogDescription>
-            Every approach sent to this player alongside their deposits, most
+            Every approach sent to this player alongside their payments, most
             recent first.
           </DialogDescription>
         </DialogHeader>
@@ -878,7 +878,7 @@ function HistoryDialog({
             />
           </div>
         ) : events.length === 0 ? (
-          <EmptyState C={C}>No approaches or deposits yet.</EmptyState>
+          <EmptyState C={C}>No approaches or payments yet.</EmptyState>
         ) : (
           <div className="flex flex-col gap-2">
             {events.map((e, i) => (
@@ -926,7 +926,7 @@ function HistoryEvent({ event }: { event: ApproachHistoryEvent }) {
             {isDeposit ? (
               <>
                 <span style={{ color: C.pos }}>
-                  Deposited <span className={NUM}>{formatAmount(event.amount)}</span>
+                  Paid <span className={NUM}>{formatAmount(event.amount)}</span>
                 </span>
                 {event.isRedeposit ? (
                   <span

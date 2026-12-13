@@ -1,4 +1,4 @@
-// Pantheon Cloud v2 — Prisma schema
+// DualLogin — Prisma schema
 // All timestamps stored as timestamptz (UTC). Display layer renders Asia/Dhaka.
 
 generator client {

@@ -16,19 +16,19 @@ type ListOptionsPayload = {
 
 const COPY: Record<ListScope, { title: string; subtitle: string; resultsLabel: string }> = {
   all: {
-    title: "Today's Transactions",
-    subtitle: "All transactions from today, in real time.",
-    resultsLabel: "Transactions",
+    title: "Record History",
+    subtitle: "All records from today, in real time.",
+    resultsLabel: "Records",
   },
   DEPOSIT: {
-    title: "Today's Deposits",
-    subtitle: "All deposits from today, in real time.",
-    resultsLabel: "Deposits",
+    title: "Today's Payments",
+    subtitle: "All payments from today, in real time.",
+    resultsLabel: "Payments",
   },
   REDEEM: {
-    title: "Today's Redeems",
-    subtitle: "All redeems from today, in real time.",
-    resultsLabel: "Redeems",
+    title: "Today's Payouts",
+    subtitle: "All payouts from today, in real time.",
+    resultsLabel: "Payouts",
   },
 }
 
@@ -116,9 +116,9 @@ export async function renderTransactionListPage({
   }
 
   const copy = COPY[scope]
-  const title = recentTwoDaysOnly ? "Recent Transactions" : copy.title
+  const title = recentTwoDaysOnly ? "Record History" : copy.title
   const subtitle = recentTwoDaysOnly
-    ? "Transactions from today and yesterday."
+    ? "Records from today and yesterday."
     : copy.subtitle
 
   return (

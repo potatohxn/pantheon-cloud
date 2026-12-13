@@ -221,11 +221,11 @@ function AgentSidebar({
     <FlatCard title="Executives" icon={<Users className="h-4 w-4" />}>
       {noAgentsExist ? (
         <p className="text-sm" style={{ color: C.inkMuted }}>
-          No agents yet. Create one in Staff.
+          No executives yet. Create one in Staff.
         </p>
       ) : agents.length === 0 ? (
         <p className="px-1 py-4 text-center text-xs" style={{ color: C.inkSubtle }}>
-          No agents match your search.
+          No executives match your search.
         </p>
       ) : (
         <div className="max-h-[65vh] space-y-1 overflow-y-auto pr-0.5">
@@ -365,7 +365,7 @@ function AgentPagePanel({
     <div className="space-y-5">
       <PageSection
         title={`Selected Pages (${selectedPages.length}/${maxPages})`}
-        subtitle={`These pages appear in ${agent.username}'s transaction forms`}
+        subtitle={`These pages appear in ${agent.username}'s payment and payout forms`}
         icon={<CheckCircle className="h-4 w-4" />}
         pages={visibleSelectedPages}
         emptyTitle={

@@ -156,7 +156,7 @@ export function RedeemForm({ pages }: { pages: Page[] }) {
         return
       }
       toast.success(
-        `Redeem request created for ${player.playerName} — pending approval.`,
+        `Payout request created for ${player.playerName} — pending approval.`,
       )
       router.push("/transactions")
       router.refresh()
@@ -180,7 +180,7 @@ export function RedeemForm({ pages }: { pages: Page[] }) {
             className="text-2xl font-semibold tracking-tight"
             style={{ color: C.ink }}
           >
-            Add redeem
+            Add payout
           </h1>
           <p className="text-sm" style={{ color: C.inkMuted }}>
             Submit a withdrawal request for cashout approval.
@@ -231,7 +231,7 @@ export function RedeemForm({ pages }: { pages: Page[] }) {
                       <Field label="Game" required>
                         <Select value={gameId} onValueChange={setGameId}>
                           <SelectTrigger>
-                            <SelectValue placeholder="Pick the game this redeem pays from" />
+                            <SelectValue placeholder="Pick the game this payout pays from" />
                           </SelectTrigger>
                           <SelectContent>
                             {credentials.map((c) => (
@@ -268,9 +268,9 @@ export function RedeemForm({ pages }: { pages: Page[] }) {
                       tone="neg"
                       icon={<AlertTriangle className="h-4 w-4" />}
                     >
-                      This player has no gaming credentials. A redeem must be
+                      This player has no gaming credentials. A payout must be
                       linked to a player, game, and Facebook page — add a game
-                      account to this player before creating a redeem.
+                      account to this player before creating a payout.
                     </Banner>
                   )}
                 </div>
@@ -286,7 +286,7 @@ export function RedeemForm({ pages }: { pages: Page[] }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: "easeOut" }}
             >
-              <FlatCard title="Transaction Details" icon={<StepNum n={3} />}>
+              <FlatCard title="Payout Details" icon={<StepNum n={3} />}>
                 <div className="space-y-4">
                   <Field label="Withdrawal amount (USD)" required>
                     <Input
@@ -317,8 +317,8 @@ export function RedeemForm({ pages }: { pages: Page[] }) {
                   </Field>
 
                   <Banner tone="warn">
-                    This redeem will be submitted as <strong>Pending</strong> for
-                    cashout approval. It counts in redeem totals once marked paid.
+                    This payout will be submitted as <strong>Pending</strong> for
+                    cashout approval. It counts in payout totals once marked paid.
                   </Banner>
 
                   <div className="flex gap-3 pt-1">
@@ -329,7 +329,7 @@ export function RedeemForm({ pages }: { pages: Page[] }) {
                       className="flex-1 gap-2 px-4 py-2 text-sm"
                     >
                       <X className="h-4 w-4" />
-                      Cancel redeem
+                      Cancel payout
                     </SilverButton>
                     <SilverButton
                       type="button"
@@ -338,7 +338,7 @@ export function RedeemForm({ pages }: { pages: Page[] }) {
                       className="flex-1 gap-2 px-4 py-2 text-sm"
                     >
                       <ArrowUpFromLine className="h-4 w-4" />
-                      Review redeem
+                      Review payout
                     </SilverButton>
                   </div>
                 </div>
@@ -356,7 +356,7 @@ export function RedeemForm({ pages }: { pages: Page[] }) {
           compact
         >
           <TransactionModalHeader
-            title="Confirm Redeem"
+            title="Confirm Payout"
             onClose={() => setConfirmOpen(false)}
             closeDisabled={isPending}
           />
@@ -443,7 +443,7 @@ export function RedeemForm({ pages }: { pages: Page[] }) {
               disabled={isPending}
               className="px-4 py-2 text-sm"
             >
-              {isPending ? "Processing..." : "Confirm Redeem"}
+              {isPending ? "Processing..." : "Confirm Payout"}
             </SilverButton>
           </TransactionModalFooter>
         </TransactionModalFrame>
@@ -471,11 +471,11 @@ export function RedeemForm({ pages }: { pages: Page[] }) {
                   className="text-lg font-semibold tracking-tight"
                   style={{ color: C.ink }}
                 >
-                  Cancel this redeem?
+                  Cancel this payout?
                 </h2>
                 <p className="text-sm" style={{ color: C.inkMuted }}>
                   Your entries will be discarded and you&apos;ll return to the
-                  redeems page.
+                  payouts page.
                 </p>
               </div>
               <div className="mt-5 flex flex-col gap-2 sm:flex-row">
