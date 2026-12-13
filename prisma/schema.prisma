@@ -1,0 +1,551 @@
+// Pantheon Cloud v2 — Prisma schema
+// All timestamps stored as timestamptz (UTC). Display layer renders Asia/Dhaka.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ============================================================================
+// Auth (NextAuth v5 + Credentials provider + database sessions)
+// ============================================================================
+
+// EXECUTIVE is the frontline role (formerly AGENT). Keep lib/permission-types.ts
+// ROLES in sync with this enum.
+enum UserRole {
+  SUPER_ADMIN
+  ADMIN
+  MANAGER
+  SUPERVISOR
+  FINANCE
+  EXECUTIVE
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model User {
+  id           String     @id @default(cuid())
+  fullName     String?
+  username     String     @unique
+  passwordHash String
+  pincodeHash  String? // null until user sets PIN on first login
+  role         UserRole   @default(EXECUTIVE)
+  shift        String? // e.g. "morning" / "night" — free-text for now
+  status       UserStatus @default(ACTIVE)
+  // "Closed" = a left-the-company account: status is set to INACTIVE (so all the
+  // existing login/session logic blocks it) AND these markers are stamped. Both
+  // are cleared if the account is later reopened.
+  closedAt     DateTime?  @db.Timestamptz(6)
+  closedReason String? // why the account was closed (e.g. left the company)
+  createdAt    DateTime   @default(now()) @db.Timestamptz(6)
+  updatedAt    DateTime   @updatedAt @db.Timestamptz(6)
+
+  sessions                Session[]
+  transactionsCreated     Transaction[]            @relation("TransactionCreatedBy")
+  transactionsProcessed   Transaction[]            @relation("TransactionProcessedBy")
+  transactionEvents       TransactionEvent[]       @relation("TransactionEventActor")
+  playerNotes             PlayerNote[]
+  notifications           AdminNotification[]      @relation("NotificationActor")
+  paymentPlatformsCreated PaymentPlatform[]        @relation("PaymentPlatformCreatedBy")
+  platformActivities      PlatformActivity[]       @relation("PlatformActivityActor")
+  settingsPermissions     SettingsPermission[]
+  sidebarConfig           SidebarConfig?
+  pendingLocks            PendingRedeemLock[]
+  approvedLocks           ApprovedRedeemLock[]
+  facebookPageAssignments FacebookPage[]
+  facebookWhitelist       AgentFacebookWhitelist[]
+  playerNameEdits         PlayerNameHistory[]      @relation("PlayerNameHistoryActor")
+  outreachLogs            OutreachLog[]
+
+  @@index([status])
+  @@index([role])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime @db.Timestamptz(6)
+  ipAddress    String?
+  userAgent    String?
+  lastActivity DateTime @default(now()) @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expires])
+}
+
+// ============================================================================
+// Core domain
+// ============================================================================
+
+model Player {
+  id              String   @id @default(cuid())
+  name            String
+  username        String?  @unique // generated FIRLAS-PAGECODE+CL-NN style. Optional during migration.
+  facebookPageId  String?
+  facebookUrl     String?
+  instagramUrl    String?
+  allTimeDeposits Decimal  @default(0) @db.Decimal(15, 2)
+  allTimeRedeems  Decimal  @default(0) @db.Decimal(15, 2)
+  // Cached activity timestamps, advanced (monotonically) by the same write
+  // path as the totals: lastDepositAt on deposit COMPLETED, lastRedeemAt on
+  // redeem PAID. Stored value is the transaction's own createdAt (player
+  // action time), not the cache-write time. Powers active/inactive segments.
+  lastDepositAt   DateTime? @db.Timestamptz(6)
+  lastRedeemAt    DateTime? @db.Timestamptz(6)
+  // Set when this profile was fully merged into another player (all transactions
+  // moved). A non-null value marks the profile as deactivated-by-merge.
+  mergedIntoId    String?
+  createdAt       DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt       DateTime @updatedAt @db.Timestamptz(6)
+
+  facebookPage FacebookPage?      @relation(fields: [facebookPageId], references: [id])
+  mergedInto   Player?  @relation("PlayerMerge", fields: [mergedIntoId], references: [id])
+  mergedFrom   Player[] @relation("PlayerMerge")
+  transactions Transaction[]
+  notes        PlayerNote[]
+  credentials  PlayerCredential[]
+  nameHistory  PlayerNameHistory[]
+  outreachLogs OutreachLog[]
+
+  @@index([facebookPageId])
+  @@index([name])
+  @@index([username])
+  @@index([lastDepositAt])
+}
+
+// Marketing outreach log. One row per contact attempt by an agent against a
+// player. The outcome sets a suppression window (suppressUntil) so the player
+// drops out of outreach lists until it expires — keeping agents from
+// re-contacting the same player repeatedly. Windows are configurable via the
+// "marketing.suppression" Setting (see lib/marketing/outreach.ts).
+model OutreachLog {
+  id             String          @id @default(cuid())
+  playerId       String
+  agentId        String
+  facebookPageId String? // page context the outreach was made from
+  outcome        OutreachOutcome
+  note           String?
+  contactedAt    DateTime        @default(now()) @db.Timestamptz(6)
+  // Player is hidden from outreach lists until this time. Null = not suppressed
+  // (rare; every log sets it). Far-future value for DO_NOT_CONTACT.
+  suppressUntil  DateTime?       @db.Timestamptz(6)
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  agent  User   @relation(fields: [agentId], references: [id])
+
+  @@index([playerId, contactedAt])
+  @@index([playerId, suppressUntil])
+  @@index([contactedAt])
+}
+
+// Audit trail for player name edits. One row per change — old/new name plus the
+// staff member who made it. Doubles as the on-profile "name history" feed.
+model PlayerNameHistory {
+  id              String   @id @default(cuid())
+  playerId        String
+  oldName         String
+  newName         String
+  changedByUserId String
+  createdAt       DateTime @default(now()) @db.Timestamptz(6)
+
+  player    Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  changedBy User   @relation("PlayerNameHistoryActor", fields: [changedByUserId], references: [id])
+
+  @@index([playerId, createdAt])
+  @@index([changedByUserId])
+}
+
+// One row per (player, game) — the player's gaming username/password for that game.
+// Used by redeem form to display "who to pay out" + by audit for cross-checking.
+model PlayerCredential {
+  id             String   @id @default(cuid())
+  playerId       String
+  gameId         String
+  gamingUsername String
+  gamingPassword String? // optional — some games don't require staff to see the password
+  createdAt      DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime @updatedAt @db.Timestamptz(6)
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  game   Game   @relation(fields: [gameId], references: [id])
+
+  @@unique([playerId, gameId])
+  @@index([gameId])
+}
+
+model PlayerNote {
+  id              String   @id @default(cuid())
+  playerId        String
+  body            String
+  createdAt       DateTime @default(now()) @db.Timestamptz(6)
+  createdByUserId String
+
+  player    Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  createdBy User   @relation(fields: [createdByUserId], references: [id])
+
+  @@index([playerId])
+}
+
+model Game {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  transactions      Transaction[]
+  playerCredentials PlayerCredential[]
+}
+
+model FacebookPage {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  agentUserId String? // primary owner (optional). many-to-many whitelist is separate.
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(6)
+
+  agent             User?                    @relation(fields: [agentUserId], references: [id])
+  notes             FacebookPageNote[]
+  players           Player[]
+  transactions      Transaction[]
+  whitelistedAgents AgentFacebookWhitelist[]
+
+  @@index([agentUserId])
+}
+
+// Per-agent access list of which Facebook pages an agent can work on.
+// Agents only see pages from this list in redeem/deposit forms.
+// Admins/managers/cashouts/finance bypass this and see all active pages.
+model AgentFacebookWhitelist {
+  agentUserId    String
+  facebookPageId String
+  createdAt      DateTime @default(now()) @db.Timestamptz(6)
+
+  agent        User         @relation(fields: [agentUserId], references: [id], onDelete: Cascade)
+  facebookPage FacebookPage @relation(fields: [facebookPageId], references: [id], onDelete: Cascade)
+
+  @@id([agentUserId, facebookPageId])
+  @@index([facebookPageId])
+}
+
+model FacebookPageNote {
+  id        String   @id @default(cuid())
+  pageId    String
+  body      String
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  page FacebookPage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@index([pageId])
+}
+
+// ============================================================================
+// Payment platforms
+// ============================================================================
+
+model PaymentPlatform {
+  id              String   @id @default(cuid())
+  // Not unique: legacy data has duplicate wallet names, and the business allows
+  // multiple accounts to share a display name.
+  name            String
+  // Free-form identifier for the account: $cashtag, @venmo, email, phone,
+  // crypto wallet address, paypal.me link, etc. Required on accounts (child
+  // platforms); null on top-level services since services don't hold funds.
+  address         String?
+  isActive        Boolean  @default(true)
+  createdByUserId String?
+  createdAt       DateTime @default(now()) @db.Timestamptz(6)
+
+  parentId  String?
+  parent    PaymentPlatform?  @relation("PlatformHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
+  children  PaymentPlatform[] @relation("PlatformHierarchy")
+  createdBy User?             @relation("PaymentPlatformCreatedBy", fields: [createdByUserId], references: [id])
+
+  transactions Transaction[]
+  balance      PlatformBalance?
+  activities   PlatformActivity[]
+  transfersOut PlatformTransfer[] @relation("TransferFrom")
+  transfersIn  PlatformTransfer[] @relation("TransferTo")
+  todos        PlatformTodoItem[]
+
+  @@index([parentId])
+  @@index([createdByUserId])
+}
+
+model PlatformBalance {
+  id         String   @id @default(cuid())
+  platformId String   @unique
+  amount     Decimal  @default(0) @db.Decimal(15, 2)
+  recordedAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt  DateTime @updatedAt @db.Timestamptz(6)
+
+  // Cached lifetime aggregates so wallet pages never re-sum the transaction
+  // table on each visit. Maintained incrementally by the same ledger hooks
+  // that maintain `amount` (deposit/redeem create, cancel, pay, reverse).
+  depositTotal Decimal @default(0) @db.Decimal(15, 2)
+  redeemTotal  Decimal @default(0) @db.Decimal(15, 2)
+  depositCount Int     @default(0)
+  redeemCount  Int     @default(0)
+
+  platform PaymentPlatform @relation(fields: [platformId], references: [id], onDelete: Cascade)
+
+  @@index([platformId])
+}
+
+model PlatformActivity {
+  id          String   @id @default(cuid())
+  platformId  String
+  description String
+  amount      Decimal? @db.Decimal(15, 2)
+  actorUserId String?
+  createdAt   DateTime @default(now()) @db.Timestamptz(6)
+
+  platform PaymentPlatform @relation(fields: [platformId], references: [id], onDelete: Cascade)
+  actor    User?           @relation("PlatformActivityActor", fields: [actorUserId], references: [id])
+
+  @@index([platformId, createdAt])
+  @@index([actorUserId])
+}
+
+model PlatformTransfer {
+  id             String    @id @default(cuid())
+  fromPlatformId String
+  toPlatformId   String
+  amount         Decimal   @db.Decimal(15, 2)
+  scheduledFor   DateTime? @db.Timestamptz(6)
+  completedAt    DateTime? @db.Timestamptz(6)
+  createdAt      DateTime  @default(now()) @db.Timestamptz(6)
+
+  fromPlatform PaymentPlatform @relation("TransferFrom", fields: [fromPlatformId], references: [id])
+  toPlatform   PaymentPlatform @relation("TransferTo", fields: [toPlatformId], references: [id])
+
+  @@index([fromPlatformId])
+  @@index([toPlatformId])
+}
+
+model PlatformTodoItem {
+  id         String   @id @default(cuid())
+  platformId String
+  body       String
+  done       Boolean  @default(false)
+  createdAt  DateTime @default(now()) @db.Timestamptz(6)
+
+  platform PaymentPlatform @relation(fields: [platformId], references: [id], onDelete: Cascade)
+
+  @@index([platformId])
+}
+
+// ============================================================================
+// Transactions (core of the app)
+// ============================================================================
+
+enum TransactionType {
+  DEPOSIT
+  REDEEM
+}
+
+enum TransactionStatus {
+  PENDING
+  APPROVED
+  COMPLETED
+  PAID
+  DECLINED
+  CANCELLED
+}
+
+enum TransactionEventType {
+  DEPOSIT_CREATED
+  DEPOSIT_CANCELLED
+  REDEEM_CREATED
+  REDEEM_NOTE_ADDED
+  REDEEM_AMOUNT_CHANGED
+  REDEEM_APPROVED
+  REDEEM_PAID
+  REDEEM_DECLINED
+  REDEEM_REVERSED_TO_PENDING
+  REDEEM_REVERSED_TO_APPROVED
+  MERGED_FROM_DUPLICATE
+}
+
+model Transaction {
+  id                String            @id @default(cuid())
+  type              TransactionType
+  status            TransactionStatus @default(PENDING)
+  amount            Decimal           @db.Decimal(15, 2)
+  finalAmount       Decimal           @db.Decimal(15, 2)
+  playerId          String
+  paymentPlatformId String?
+  gameId            String?
+  facebookPageId    String?
+  createdByUserId   String
+  processedByUserId String?
+  isRedeposit       Boolean           @default(false)
+  // "Off-ledger" deposit: still credited to the player (allTimeDeposits, profile
+  // log) and still linked to its wallet, but EXCLUDED from the wallet's cached
+  // PlatformBalance and from all /audit/ analytics + page/game breakdowns.
+  // Only meaningful on COMPLETED, non-ReDeposit deposits with a paymentPlatformId.
+  offLedger         Boolean           @default(false)
+
+  // Human-readable running note log. Structured lifecycle history lives in
+  // TransactionEvent rows so finance can query every state and amount change.
+  notes String?
+
+  // server-set timestamps (UTC). DEFAULT now() ensures clients can't influence.
+  createdAt         DateTime  @default(now()) @db.Timestamptz(6)
+  approvedAt        DateTime? @db.Timestamptz(6)
+  redeemCompletedAt DateTime? @db.Timestamptz(6)
+  declinedAt        DateTime? @db.Timestamptz(6)
+  cancelledAt       DateTime? @db.Timestamptz(6)
+  updatedAt         DateTime  @updatedAt @db.Timestamptz(6)
+
+  player          Player              @relation(fields: [playerId], references: [id])
+  paymentPlatform PaymentPlatform?    @relation(fields: [paymentPlatformId], references: [id])
+  game            Game?               @relation(fields: [gameId], references: [id])
+  facebookPage    FacebookPage?       @relation(fields: [facebookPageId], references: [id])
+  createdBy       User                @relation("TransactionCreatedBy", fields: [createdByUserId], references: [id])
+  processedBy     User?               @relation("TransactionProcessedBy", fields: [processedByUserId], references: [id])
+  pendingLock     PendingRedeemLock?
+  approvedLock    ApprovedRedeemLock?
+  events          TransactionEvent[]
+
+  // Covering indexes for audit/hisab analytics. UTC bucketing — display layer
+  // converts to Asia/Dhaka.
+  @@index([createdAt])
+  @@index([type, status, createdAt])
+  @@index([type, status, isRedeposit, createdAt])
+  @@index([paymentPlatformId, createdAt])
+  @@index([facebookPageId, createdAt])
+  @@index([playerId, createdAt])
+  @@index([processedByUserId, createdAt])
+  // Staff filter on the transactions list (createdBy = the agent who entered it).
+  @@index([createdByUserId, createdAt])
+}
+
+model TransactionEvent {
+  id                  String               @id @default(cuid())
+  transactionId       String
+  type                TransactionEventType
+  fromStatus          TransactionStatus?
+  toStatus            TransactionStatus?
+  previousFinalAmount Decimal?             @db.Decimal(15, 2)
+  newFinalAmount      Decimal?             @db.Decimal(15, 2)
+  note                String
+  metadata            Json?
+  actorUserId         String
+  createdAt           DateTime             @default(now()) @db.Timestamptz(6)
+
+  transaction Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  actor       User        @relation("TransactionEventActor", fields: [actorUserId], references: [id])
+
+  @@index([transactionId, createdAt])
+  @@index([type, createdAt])
+}
+
+// ============================================================================
+// Redeem locks (heartbeat-based concurrency control)
+// One row per transaction; only one user can hold a lock at a time.
+// Cleanup cron deletes rows 30 minutes after creation.
+// ============================================================================
+
+model PendingRedeemLock {
+  transactionId String   @id
+  userId        String
+  lastHeartbeat DateTime @default(now()) @db.Timestamptz(6)
+  createdAt     DateTime @default(now()) @db.Timestamptz(6)
+
+  transaction Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([lastHeartbeat])
+}
+
+model ApprovedRedeemLock {
+  transactionId String   @id
+  userId        String
+  lastHeartbeat DateTime @default(now()) @db.Timestamptz(6)
+  createdAt     DateTime @default(now()) @db.Timestamptz(6)
+
+  transaction Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([lastHeartbeat])
+}
+
+// ============================================================================
+// Settings (consolidates system_settings, numeric_settings)
+// Key/value with Json — flexible, typed at the application layer.
+// ============================================================================
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+}
+
+model SettingsPermission {
+  id         String   @id @default(cuid())
+  userId     String
+  settingKey String
+  canEdit    Boolean  @default(false)
+  createdAt  DateTime @default(now()) @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, settingKey])
+  @@index([userId])
+}
+
+model SidebarConfig {
+  userId    String   @id
+  config    Json
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ============================================================================
+// Audit log (replaces admin_notifications)
+// ============================================================================
+
+enum NotificationType {
+  TRANSACTION_CANCELLATION
+  USER_STATUS_CHANGE
+  SETTING_CHANGE
+  LOGIN
+  OTHER
+}
+
+enum OutreachOutcome {
+  REACHED_OUT // contacted, normal follow-up window
+  CONVERTED // player deposited after contact
+  NOT_INTERESTED // declined the offer
+  UNREACHABLE // no answer / could not reach
+  DO_NOT_CONTACT // permanent opt-out
+}
+
+model AdminNotification {
+  id           String           @id @default(cuid())
+  type         NotificationType
+  payload      Json
+  actorUserId  String?
+  acknowledged Boolean          @default(false)
+  createdAt    DateTime         @default(now()) @db.Timestamptz(6)
+
+  actor User? @relation("NotificationActor", fields: [actorUserId], references: [id])
+
+  @@index([type, createdAt])
+  @@index([acknowledged, createdAt])
+}
